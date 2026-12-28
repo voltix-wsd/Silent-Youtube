@@ -1,0 +1,249 @@
+.class public Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;
+.super Ljava/lang/Object;
+.source "r8-map-id-50419292ce2cbb377dd05ed81bd2a8ba50ed977102af1eeb6feaa415001e34af"
+
+# interfaces
+.implements Ljava/io/Closeable;
+
+
+# instance fields
+.field private final body:Ljava/io/InputStream;
+
+.field private final responseCode:I
+
+.field private final responseHeaders:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(ILjava/util/Map;Ljava/io/InputStream;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;>;",
+            "Ljava/io/InputStream;",
+            ")V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput p1, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->responseCode:I
+
+    .line 5
+    .line 6
+    if-nez p2, :cond_0
+
+    .line 7
+    .line 8
+    sget-object p2, Ljava/util/Collections;->EMPTY_MAP:Ljava/util/Map;
+
+    .line 9
+    .line 10
+    :cond_0
+    iput-object p2, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->responseHeaders:Ljava/util/Map;
+
+    .line 11
+    .line 12
+    iput-object p3, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->body:Ljava/io/InputStream;
+
+    .line 13
+    .line 14
+    return-void
+.end method
+
+
+# virtual methods
+.method public body()Ljava/io/InputStream;
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->body:Ljava/io/InputStream;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public close()V
+    .locals 0
+
+    .line 1
+    iget-object p0, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->body:Ljava/io/InputStream;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0}, Ljava/io/InputStream;->close()V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public getHeader(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    .line 1
+    iget-object p0, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->responseHeaders:Ljava/util/Map;
+
+    .line 2
+    .line 3
+    invoke-interface {p0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p0
+
+    .line 7
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    .line 8
+    .line 9
+    .line 10
+    move-result-object p0
+
+    .line 11
+    :cond_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    .line 12
+    .line 13
+    .line 14
+    move-result v0
+
+    .line 15
+    if-eqz v0, :cond_1
+
+    .line 16
+    .line 17
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v0
+
+    .line 21
+    check-cast v0, Ljava/util/Map$Entry;
+
+    .line 22
+    .line 23
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    .line 24
+    .line 25
+    .line 26
+    move-result-object v1
+
+    .line 27
+    check-cast v1, Ljava/lang/String;
+
+    .line 28
+    .line 29
+    if-eqz v1, :cond_0
+
+    .line 30
+    .line 31
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    .line 32
+    .line 33
+    .line 34
+    move-result v1
+
+    .line 35
+    if-eqz v1, :cond_0
+
+    .line 36
+    .line 37
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    .line 38
+    .line 39
+    .line 40
+    move-result-object v1
+
+    .line 41
+    check-cast v1, Ljava/util/List;
+
+    .line 42
+    .line 43
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    .line 44
+    .line 45
+    .line 46
+    move-result v1
+
+    .line 47
+    if-nez v1, :cond_0
+
+    .line 48
+    .line 49
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    .line 50
+    .line 51
+    .line 52
+    move-result-object p0
+
+    .line 53
+    check-cast p0, Ljava/util/List;
+
+    .line 54
+    .line 55
+    const/4 p1, 0x0
+
+    .line 56
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    .line 57
+    .line 58
+    .line 59
+    move-result-object p0
+
+    .line 60
+    check-cast p0, Ljava/lang/String;
+
+    .line 61
+    .line 62
+    return-object p0
+
+    .line 63
+    :cond_1
+    const/4 p0, 0x0
+
+    .line 64
+    return-object p0
+.end method
+
+.method public responseCode()I
+    .locals 0
+
+    .line 1
+    iget p0, p0, Lorg/schabi/newpipe/extractor/downloader/StreamingResponse;->responseCode:I
+
+    .line 2
+    .line 3
+    return p0
+.end method
