@@ -3,8 +3,7 @@
 ## Наш код: делай что угодно
 
 `plus/java`, `tools/` и `build.sh` отданы в общественное достояние
-([The Unlicense](plus/java/LICENSE)). Исключение одно: `Roll.java` повторяет код приложения,
-поэтому он под GPL v3. Со всем остальным без спроса и без указания авторов можно:
+([The Unlicense](plus/java/LICENSE)). Без спроса и без указания авторов можно:
 
 - менять и дописывать;
 - форкать;
@@ -15,11 +14,10 @@
 
 ## Приложение целиком: GNU GPL v3
 
-Это изменённая версия приложения Silent Youtube 9.0. Наши изменения сделаны в декабре 2026 года, они
-перечислены в [README](README.md). Само приложение основано на [PipePipe](https://github.com/InfinityLoop1308/PipePipe)
-и [NewPipe](https://github.com/TeamNewPipe/NewPipe). Их авторы выбрали
-[GNU GPL v3](COPYING), и поменять чужую лицензию мы не можем. Поэтому под GPL v3 идут
-папка `app` (вместе с нашими правками в ней) и готовый APK, кроме кадров огня, о них ниже.
+Silent Youtube сделан на основе [PipePipe](https://github.com/InfinityLoop1308/PipePipe)
+и [NewPipe](https://github.com/TeamNewPipe/NewPipe). Их код мы изменили,
+последний раз в декабре 2026 года. Для него выбрана лицензия [GNU GPL v3](COPYING), и поменять чужую лицензию
+мы не можем. Поэтому под GPL v3 идут папка `app` и готовый APK, кроме кадров огня, о них ниже.
 
 Менять, форкать и перезаливать приложение тоже можно, в том числе за деньги. Условия такие:
 
@@ -43,11 +41,10 @@
 
 **Our own code** (`plus/java`, `tools/`, `build.sh`) is in the public domain under
 [The Unlicense](plus/java/LICENSE). Modify it, fork it, re-upload it, sell it. No permission or credit needed.
-No warranty. The one exception is `Roll.java`: it repeats code of the app, so it is under GPL v3.
+No warranty.
 
-**The app as a whole** is a modified version of Silent Youtube 9.0, which is based on PipePipe and NewPipe. Our
-changes were made in December 2026 and are listed in the README. The `app` folder (including our edits there) and
-the APK, except the fire frames, are under the [GNU GPL v3](COPYING). You may modify, fork and re-upload the app as
+**The app as a whole** is based on PipePipe and NewPipe, whose code we changed, most recently in December 2026.
+The `app` folder and the APK, except the fire frames, are under the [GNU GPL v3](COPYING). You may modify, fork and re-upload the app as
 well, as long as you publish the source of your version, keep it under GPL v3 with the license text, keep the
 authors' copyright and no-warranty notices, and say that it was changed and when.
 

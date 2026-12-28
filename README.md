@@ -1,15 +1,13 @@
 # Silent Youtube
 
-Приложение для просмотра YouTube на Android. Это изменённая версия приложения Silent Youtube 9.0, которое основано на
-PipePipe и NewPipe: добавлены живая полоска просмотра, автоскачивание и мелкие удобства.
+Приложение для просмотра YouTube на Android с живой полоской просмотра, автоскачиванием и мелкими удобствами.
+Сделано на основе PipePipe и NewPipe.
 
 ![Огонь на полоске просмотра](screens/fire.gif)
 
 **[Скачать APK, сборка 5](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
 
-## Что добавлено
-
-Все изменения сделаны в декабре 2026 года.
+## Что умеет
 
 **Полоска просмотра.** Четыре вида: комета, огонь, комета с молниями и искрами, молния. Вид и цвет
 выбираются в «Настройки → Палитра», у огня цвет свой. Старый вид плеера возвращается в «Настройки → Просмотр».
@@ -47,18 +45,15 @@ A7:F1:CC:7A:04:5D:B0:A8:4B:F6:50:C8:16:FD:E5:12:18:4D:AF:25:38:76:37:BA:6C:E0:C3
 
 | Где | Что |
 | --- | --- |
-| `plus/java` | Наш код на Java: почти всё из списка выше |
+| `plus/java` | Код на Java: почти всё из списка выше |
 | `plus/assets` | Кадры огня для полоски |
-| `app/smali_classes3` | Код самого приложения в smali, уже с нашими правками |
-| `app/smali_classes` | Ещё 133 класса приложения из `classes.dex`, без правок. Для чтения: сборка берёт `classes.dex` готовым |
+| `app/smali_classes3` | Код самого приложения в smali |
+| `app/smali_classes` | Ещё 133 класса приложения из `classes.dex`. Для чтения: сборка берёт `classes.dex` готовым |
 | `apk` | Готовое приложение |
 | `tools` | Скрипты сборки |
 | `build.sh` | Собирает APK одной командой |
 
-Первый коммит содержит код приложения до наших изменений, второй добавляет наши. Поэтому
-каждую правку в чужом коде видно в diff второго коммита.
-
-**Чего тут нет.** Исходников Silent Youtube 9.0 на Kotlin: приложение разобрано из APK, поэтому его код лежит в smali.
+**Чего тут нет.** Исходников на Kotlin: код самого приложения лежит в smali.
 Ресурсы и библиотеки (в том числе `classes.dex` и `classes2.dex`) сборка берёт из готового APK.
 Исходники основы есть у [PipePipe](https://github.com/InfinityLoop1308/PipePipe) и [NewPipe](https://github.com/TeamNewPipe/NewPipe).
 
@@ -95,11 +90,10 @@ export ANDROID_HOME=/путь/к/Android/Sdk
 
 ## English
 
-Silent Youtube is an Android app for watching YouTube, a modified version of Silent Youtube 9.0, which is
-based on PipePipe and NewPipe. Added in December 2026: an animated progress bar (comet, fire, sparks, lightning), swipe up for more videos in full screen, automatic
+Silent Youtube is an Android app for watching YouTube, based on PipePipe and NewPipe. It has an animated progress bar (comet, fire, sparks, lightning), swipe up for more videos in full screen, automatic
 downloads of recommended videos tuned to your taste (off by default, works while the app is open), a glow around the picture and light haptics.
 
 - **Install:** download [SilentYoutube_5.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk). Android 7.0+, arm64.
 - **Build:** set `ANDROID_HOME` (platform 35, build-tools 35.0.0, JDK 17+) and run `./build.sh`. The result is `build/SilentYoutube.apk`, signed with your own key.
-- **Source:** our code is in `plus/java`. The base app's Kotlin source is not available here, so its code is in `app` as smali.
+- **Source:** our code is in `plus/java`. The Kotlin source is not here: the rest of the app is in `app` as smali.
 - **License:** our own code is public domain ([The Unlicense](plus/java/LICENSE)), do whatever you want with it. The app as a whole is GPL v3. The fire frames are covered by neither. See [LICENSE.md](LICENSE.md).

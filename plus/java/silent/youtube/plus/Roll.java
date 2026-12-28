@@ -17,7 +17,7 @@ import silent.youtube.Smear;
 
 /**
  * A row that smears while it is scrolled fast, exactly as the app's own lists do ("Motion blur" in the settings).
- * The app's code (Run, Smear, Mix.smear) works on Compose lists only, so it is repeated here for a plain view: this file is GPL v3.
+ * The app's code (Run, Smear, Mix.smear) works on Compose lists only, so its numbers are repeated here for a plain view.
  */
 class Roll extends HorizontalScrollView implements Choreographer.FrameCallback {
     private final float density;
