@@ -989,6 +989,8 @@
     .line 426
     invoke-static {v1, v2, v3, v5}, Landroidx/compose/foundation/lazy/LazyListIntervalContent;->item$default(Landroidx/compose/foundation/lazy/LazyListIntervalContent;Ljava/lang/String;Lkotlin/jvm/functions/Function3;I)V
 
+    invoke-static {v1, v10}, Lsilent/youtube/plus/PlusUi;->barItem(Landroidx/compose/foundation/lazy/LazyListIntervalContent;Landroidx/compose/runtime/MutableState;)V
+
     .line 427
     .line 428
     .line 429

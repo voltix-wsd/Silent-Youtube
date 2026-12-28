@@ -291,6 +291,17 @@
 
     .line 119
     :pswitch_d
+    invoke-static {}, Lsilent/youtube/plus/MoreSheet;->open()Z
+
+    move-result v0
+
+    if-eqz v0, :plus_panel
+
+    sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p0
+
+    :plus_panel
     sget-object v0, Lsilent/youtube/Panel$More;->INSTANCE:Lsilent/youtube/Panel$More;
 
     .line 120

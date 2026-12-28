@@ -578,6 +578,16 @@
 .method public final back()V
     .locals 4
 
+    invoke-static {}, Lsilent/youtube/plus/Plus;->back()Z
+
+    move-result v0
+
+    if-eqz v0, :plus_go
+
+    return-void
+
+    :plus_go
+
     .line 1
     invoke-virtual {p0}, Lsilent/youtube/Nav;->getPug()Lsilent/youtube/PugVisit;
 
@@ -1968,6 +1978,8 @@
 
 .method public final setFull(Z)V
     .locals 0
+
+    invoke-static {p1}, Lsilent/youtube/plus/Plus;->full(Z)V
 
     .line 1
     iget-object p0, p0, Lsilent/youtube/Nav;->full$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;

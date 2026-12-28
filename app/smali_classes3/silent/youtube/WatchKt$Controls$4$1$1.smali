@@ -523,6 +523,9 @@
     :goto_0
     check-cast v3, Landroidx/compose/ui/input/pointer/PointerInputChange;
 
+    invoke-static {v3}, Lsilent/youtube/plus/MoreSheet;->at(Landroidx/compose/ui/input/pointer/PointerInputChange;)V
+
+
     .line 134
     .line 135
     iget-wide v4, v3, Landroidx/compose/ui/input/pointer/PointerInputChange;->uptimeMillis:J
@@ -1428,6 +1431,8 @@
     move-result v2
 
     .line 547
+    invoke-static {v2}, Lsilent/youtube/plus/MoreSheet;->pinch(Z)V
+
     if-nez v2, :cond_11
 
     .line 548
@@ -1927,6 +1932,8 @@
 
     .line 784
     :cond_1c
+    invoke-static/range {v26 .. v27}, Lsilent/youtube/plus/MoreSheet;->drag(J)V
+
     const/16 v17, 0x0
 
     .line 785
@@ -2162,6 +2169,9 @@
 
     .line 891
     if-eqz v3, :cond_23
+
+    invoke-static {v2}, Lsilent/youtube/plus/MoreSheet;->release(F)V
+
 
     .line 892
     .line 893

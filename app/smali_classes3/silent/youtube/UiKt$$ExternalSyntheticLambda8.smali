@@ -2442,6 +2442,8 @@
     .line 1193
     invoke-static/range {v13 .. v20}, Lsilent/youtube/Mix;->OneOf(Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
 
+    invoke-static/range {v18 .. v18}, Lsilent/youtube/plus/PlusUi;->look(Landroidx/compose/runtime/Composer;)V
+
     .line 1194
     .line 1195
     .line 1196

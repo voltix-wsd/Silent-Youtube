@@ -62,6 +62,12 @@
 .method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 32
 
+    invoke-static {}, Lsilent/youtube/plus/Comet;->old()Z
+
+    move-result v0
+
+    if-eqz v0, :plus_comet
+
     .line 1
     move-object/from16 v0, p0
 
@@ -1759,4 +1765,25 @@
     .line 795
     .line 796
     throw v8
+
+    :plus_comet
+    move-object/from16 v5, p0
+
+    move-object/from16 v0, p1
+
+    check-cast v0, Landroidx/compose/ui/graphics/drawscope/DrawScope;
+
+    iget-boolean v1, v5, Lsilent/youtube/WatchKt$$ExternalSyntheticLambda184;->f$0:Z
+
+    iget-object v2, v5, Lsilent/youtube/WatchKt$$ExternalSyntheticLambda184;->f$1:Ljava/lang/Long;
+
+    iget-object v3, v5, Lsilent/youtube/WatchKt$$ExternalSyntheticLambda184;->f$3:Ljava/util/ArrayList;
+
+    iget-object v4, v5, Lsilent/youtube/WatchKt$$ExternalSyntheticLambda184;->f$5:Landroidx/compose/runtime/MutableState;
+
+    invoke-static {v0, v1, v2, v3, v4}, Lsilent/youtube/plus/Comet;->draw(Landroidx/compose/ui/graphics/drawscope/DrawScope;ZLjava/lang/Long;Ljava/util/List;Landroidx/compose/runtime/State;)V
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
 .end method

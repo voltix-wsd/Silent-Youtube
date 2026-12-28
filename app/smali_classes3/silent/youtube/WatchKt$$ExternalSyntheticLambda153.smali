@@ -98,6 +98,8 @@
 
     .line 27
     .line 28
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-static {p0, v0}, Lsilent/youtube/Repo;->rate(Lsilent/youtube/Video;Lsilent/youtube/Rate;)V
 
     .line 29
@@ -139,6 +141,8 @@
 
     .line 47
     .line 48
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-static {p0, v0}, Lsilent/youtube/Repo;->rate(Lsilent/youtube/Video;Lsilent/youtube/Rate;)V
 
     .line 49

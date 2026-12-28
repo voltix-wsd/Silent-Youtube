@@ -468,6 +468,8 @@
 
     .line 202
     :pswitch_16
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0, v4}, Lsilent/youtube/Nav;->setFull(Z)V
 
     .line 203
@@ -477,6 +479,8 @@
 
     .line 206
     :pswitch_17
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0, v6}, Lsilent/youtube/Nav;->setFull(Z)V
 
     .line 207

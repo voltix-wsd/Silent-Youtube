@@ -360,6 +360,8 @@
     :goto_3
     invoke-virtual {v0, v1}, Lkotlin/jvm/JvmClassMappingKt;->setAppearanceLightNavigationBars(Z)V
 
+    invoke-static {}, Lsilent/youtube/plus/Plus;->bars()V
+
     .line 110
     .line 111
     .line 112

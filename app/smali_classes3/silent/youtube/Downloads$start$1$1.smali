@@ -597,7 +597,7 @@
     move-result v0
 
     .line 258
-    xor-int/lit8 v0, v0, 0x1
+    nop
 
     .line 259
     .line 260

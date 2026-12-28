@@ -1,0 +1,7 @@
+/build/
+*.jks
+*.keystore
+*.p12
+*.idsig
+__pycache__/
+.DS_Store

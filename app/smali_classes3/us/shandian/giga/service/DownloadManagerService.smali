@@ -2410,7 +2410,10 @@
 
     .line 11
     .line 12
+    :plus_try
     invoke-virtual {p0, v0, v1}, Landroid/app/Service;->startForeground(ILandroid/app/Notification;)V
+    :plus_end
+    .catch Ljava/lang/IllegalStateException; {:plus_try .. :plus_end} :plus_no
 
     .line 13
     .line 14
@@ -2437,5 +2440,10 @@
 
     .line 24
     .line 25
+    return-void
+
+    :plus_no
+    move-exception v0
+
     return-void
 .end method

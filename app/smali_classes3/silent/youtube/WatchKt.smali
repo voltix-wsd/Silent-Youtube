@@ -9510,6 +9510,10 @@
 
     move/from16 v0, v35
 
+    invoke-static/range {v0 .. v0}, Lsilent/youtube/plus/MoreSheet;->shown(Z)Z
+
+    move-result v0
+
     invoke-static/range {v0 .. v8}, Landroidx/compose/animation/AnimatedContentKt;->AnimatedVisibility(ZLandroidx/compose/ui/Modifier;Landroidx/compose/animation/EnterTransition;Landroidx/compose/animation/ExitTransition;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 
     if-nez v9, :cond_4f
@@ -15949,6 +15953,41 @@
     .line 398
     move-result-object v5
 
+    invoke-static {v4, v5}, Landroidx/compose/ui/draw/ClipKt;->clip(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    invoke-virtual {v7}, Landroidx/compose/runtime/GapComposer;->rememberedValue()Ljava/lang/Object;
+
+    move-result-object v3
+
+    sget-object v6, Landroidx/compose/runtime/Composer$Companion;->Empty:Landroidx/compose/runtime/NeverEqualPolicy;
+
+    if-ne v3, v6, :cond_thumb_click
+
+    new-instance v3, Lsilent/youtube/YouKt$$ExternalSyntheticLambda5;
+
+    const/16 v6, 0x8
+
+    invoke-direct {v3, v6}, Lsilent/youtube/YouKt$$ExternalSyntheticLambda5;-><init>(I)V
+
+    invoke-virtual {v7, v3}, Landroidx/compose/runtime/GapComposer;->updateRememberedValue(Ljava/lang/Object;)V
+
+    :cond_thumb_click
+    check-cast v3, Lkotlin/jvm/functions/Function0;
+
+    const/4 v6, 0x0
+
+    const/4 v8, 0x0
+
+    const/16 v9, 0xf
+
+    invoke-static {v4, v6, v8, v3, v9}, Landroidx/compose/foundation/ImageKt;->clickable-oSLSa3U$default(Landroidx/compose/ui/Modifier;ZLjava/lang/String;Lkotlin/jvm/functions/Function0;I)Landroidx/compose/ui/Modifier;
+
+    move-result-object v4
+
+    sget-object v5, Landroidx/compose/ui/graphics/Matrix;->RectangleShape:Landroidx/compose/ui/graphics/RectangleShapeKt$RectangleShape$1;
+
     .line 399
     const/16 v8, 0x30
 
@@ -19142,6 +19181,10 @@
     .line 84
     .line 85
     .line 86
+    move-result-object v3
+
+    invoke-static {v3}, Lsilent/youtube/plus/Glow;->behind(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+
     move-result-object v3
 
     .line 87
@@ -22406,6 +22449,10 @@
     .line 187
     .line 188
     .line 189
+    move-result-object v9
+
+    invoke-static/range {v9 .. v9}, Lsilent/youtube/plus/PlusUi;->top(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+
     move-result-object v9
 
     .line 190

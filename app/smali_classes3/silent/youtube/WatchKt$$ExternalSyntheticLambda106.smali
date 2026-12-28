@@ -4676,7 +4676,11 @@
 
     .line 2347
     :goto_1d
+    const/4 v12, 0x1
+
     invoke-direct {v8, v6, v12}, Landroidx/compose/foundation/layout/LayoutWeightElement;-><init>(FZ)V
+
+    const/4 v12, 0x0
 
     .line 2348
     .line 2349
@@ -4686,6 +4690,10 @@
     .line 2351
     .line 2352
     .line 2353
+    move-result-object v2
+
+    invoke-static {v2}, Lsilent/youtube/plus/PlusUi;->chip(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+
     move-result-object v2
 
     .line 2354
@@ -4887,7 +4895,11 @@
 
     .line 2449
     :goto_20
+    const/4 v15, 0x1
+
     invoke-direct {v7, v6, v15}, Landroidx/compose/foundation/layout/LayoutWeightElement;-><init>(FZ)V
+
+    const/4 v15, 0x0
 
     .line 2450
     .line 2451
@@ -4897,6 +4909,10 @@
     .line 2453
     .line 2454
     .line 2455
+    move-result-object v2
+
+    invoke-static {v2}, Lsilent/youtube/plus/PlusUi;->chip(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+
     move-result-object v2
 
     .line 2456

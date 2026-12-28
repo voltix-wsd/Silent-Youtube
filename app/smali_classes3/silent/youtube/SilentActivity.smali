@@ -315,6 +315,8 @@
 .method public final follow(Landroid/content/Intent;)V
     .locals 3
 
+    invoke-static {p1}, Lsilent/youtube/plus/Plus;->follow(Landroid/content/Intent;)V
+
     .line 1
     const/4 v0, 0x0
 
@@ -1045,6 +1047,8 @@
     :cond_5
     invoke-static {p0}, Lsilent/youtube/Mix;->plan(Landroid/content/Context;)V
 
+    invoke-static {p0}, Lsilent/youtube/plus/Plus;->attach(Landroid/app/Activity;)V
+
     .line 202
     .line 203
     .line 204
@@ -1397,6 +1401,8 @@
     .line 3
     .line 4
     invoke-super {p0, p1, p2}, Landroidx/activity/ComponentActivity;->onPictureInPictureModeChanged(ZLandroid/content/res/Configuration;)V
+
+    invoke-static {p1}, Lsilent/youtube/plus/Plus;->small(Z)V
 
     .line 5
     .line 6

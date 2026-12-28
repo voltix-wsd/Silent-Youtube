@@ -718,7 +718,7 @@
 
     .line 314
     .line 315
-    invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-static {v0, v7}, Lsilent/youtube/plus/Auto;->add(Ljava/util/ArrayList;Lus/shandian/giga/get/DownloadMission;)V
 
     .line 316
     .line 317

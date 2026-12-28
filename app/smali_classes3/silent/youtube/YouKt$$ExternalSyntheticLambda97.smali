@@ -6404,6 +6404,8 @@
     .line 2612
     invoke-static {v3, v7, v1, v8}, Lsilent/youtube/Mix;->Group(Ljava/lang/String;Landroidx/compose/runtime/internal/ComposableLambdaImpl;Landroidx/compose/runtime/Composer;I)V
 
+    invoke-static {v12, v1}, Lsilent/youtube/plus/PlusUi;->group(Lsilent/youtube/Nav;Landroidx/compose/runtime/Composer;)V
+
     .line 2613
     .line 2614
     .line 2615

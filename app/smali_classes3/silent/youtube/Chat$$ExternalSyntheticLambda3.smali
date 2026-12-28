@@ -753,7 +753,7 @@
     move-result-object v0
 
     .line 362
-    xor-int/lit8 p0, p0, 0x1
+    nop
 
     .line 363
     .line 364

@@ -110,6 +110,8 @@
 
     .line 34
     .line 35
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0}, Lsilent/youtube/Playback;->next()V
 
     .line 36
@@ -146,6 +148,8 @@
 
     .line 51
     .line 52
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0}, Lsilent/youtube/Playback;->toggle()V
 
     .line 53
@@ -182,6 +186,8 @@
 
     .line 68
     .line 69
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0}, Lsilent/youtube/Playback;->previous()V
 
     .line 70

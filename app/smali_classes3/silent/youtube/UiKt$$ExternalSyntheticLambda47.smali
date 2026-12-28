@@ -215,6 +215,15 @@
 
     .line 83
     :pswitch_b
+    invoke-static {}, Lsilent/youtube/plus/Plus;->back()Z
+
+    move-result v0
+
+    if-eqz v0, :plus_panel
+
+    return-object v2
+
+    :plus_panel
     invoke-interface {p0}, Landroidx/compose/runtime/State;->getValue()Ljava/lang/Object;
 
     .line 84

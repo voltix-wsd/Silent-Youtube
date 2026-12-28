@@ -377,6 +377,8 @@
     .line 109
     .line 110
     .line 111
+    invoke-static {p1}, Lsilent/youtube/plus/Touch;->grab(Ljava/lang/Long;)V
+
     invoke-interface {v1, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 112
@@ -558,6 +560,8 @@
     .line 194
     .line 195
     .line 196
+    invoke-static {p1}, Lsilent/youtube/plus/Touch;->slide(Ljava/lang/Long;)V
+
     invoke-interface {v1, p1}, Lkotlin/jvm/functions/Function1;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 197

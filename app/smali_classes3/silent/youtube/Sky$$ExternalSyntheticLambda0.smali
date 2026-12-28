@@ -72,6 +72,8 @@
 
     .line 17
     .line 18
+    invoke-static {}, Lsilent/youtube/plus/Touch;->tap()V
+
     invoke-virtual {p0}, Lsilent/youtube/Playback;->toggle()V
 
     .line 19

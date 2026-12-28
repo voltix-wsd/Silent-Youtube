@@ -38470,6 +38470,27 @@
 
     .line 492
     :cond_12
+    iget-object v1, p0, Lsilent/youtube/Entry;->page:Lsilent/youtube/Page;
+
+    instance-of v1, v1, Lsilent/youtube/plus/AutoPage;
+
+    if-eqz v1, :plus_none
+
+    const v1, 0x5a110001
+
+    invoke-virtual {p2, v1}, Landroidx/compose/runtime/GapComposer;->startReplaceGroup(I)V
+
+    shr-int/lit8 v0, v0, 0x3
+
+    and-int/lit8 v0, v0, 0xe
+
+    invoke-static {p1, p2, v0}, Lsilent/youtube/plus/PlusUi;->screen(Lsilent/youtube/Nav;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-virtual {p2, v3}, Landroidx/compose/runtime/GapComposer;->end(Z)V
+
+    goto :goto_3
+
+    :plus_none
     const p0, -0x31fe21ec
 
     .line 493

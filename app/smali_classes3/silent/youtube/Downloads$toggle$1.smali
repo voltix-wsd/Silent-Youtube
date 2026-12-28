@@ -269,6 +269,12 @@
 
     .line 88
     :cond_6
+    invoke-static {p1}, Lsilent/youtube/plus/Auto;->toggled(Lus/shandian/giga/get/DownloadMission;)Z
+
+    move-result v6
+
+    if-nez v6, :goto_2
+
     iget v6, p1, Lus/shandian/giga/get/DownloadMission;->psState:I
 
     .line 89
