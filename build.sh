@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build.sh [base.apk] : builds build/SilentYoutube.apk from this repository.
 # The base gives everything that is not here as code: resources, native libraries, classes.dex and classes2.dex.
-# Without an argument the release named in RELEASE is downloaded and used as the base.
+# Without an argument the APK from the apk folder is used as the base.
 #
 # Needs: bash, curl, unzip, python3, a JDK (17 or newer) and the Android SDK with platform 35 and build-tools 35.0.0.
 #   ANDROID_HOME               the folder of the SDK
@@ -15,8 +15,6 @@ case ${1:-} in ''|/*) ;; *) set -- "$PWD/$1" ;; esac
 case ${KEYSTORE:-} in ''|/*) ;; *) KEYSTORE=$PWD/$KEYSTORE ;; esac
 cd "$(dirname "$0")"
 if [ -n "${KEYSTORE:-}" ]; then : "${KEY_PASS:?set KEY_PASS to the password of KEYSTORE}" "${KEY_ALIAS:?set KEY_ALIAS to the name of the key in KEYSTORE}"; fi
-RELEASE=https://github.com/voltix-wsd/Silent-Youtube/releases/download/build-5/SilentYoutube_5.apk
-RELEASE_SHA=3ad04745002372ec2bca6ae3e5d4fc9c6d26f6302d6b0e62ab8bc3b37df6c783
 BUILD_TOOLS=${BUILD_TOOLS:-${ANDROID_HOME:?set ANDROID_HOME to the folder of the Android SDK}/build-tools/35.0.0}
 ANDROID_JAR=${ANDROID_JAR:-${ANDROID_HOME:-}/platforms/android-35/android.jar}
 for f in "$BUILD_TOOLS/zipalign" "$BUILD_TOOLS/lib/d8.jar" "$BUILD_TOOLS/lib/apksigner.jar" "$ANDROID_JAR"; do [ -e "$f" ] || { echo "not found: $f" >&2; exit 1; }; done
@@ -38,10 +36,7 @@ done < tools/deps.txt
 javac -nowarn -Xlint:-options -cp "$J/*" -d $W/tools tools/Stub.java tools/Refs.java
 
 echo '2/6 base'
-BASE=${1:-$O/base.apk}
-if [ $# = 0 ]; then
-    get "$RELEASE" "$RELEASE_SHA" "$BASE"
-fi
+BASE=${1:-apk/SilentYoutube_5.apk}
 unzip -oq "$BASE" classes.dex classes2.dex classes3.dex -d $W/dex
 
 echo '3/6 plus/java -> classes4.dex'

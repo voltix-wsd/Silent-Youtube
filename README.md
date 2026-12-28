@@ -5,7 +5,7 @@ PipePipe и NewPipe: добавлены живая полоска просмот
 
 ![Огонь на полоске просмотра](screens/fire.gif)
 
-**[Скачать APK](https://github.com/voltix-wsd/Silent-Youtube/releases/latest)** · Android 7.0 и новее, процессор arm64 · [English](#english)
+**[Скачать APK, сборка 5](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
 
 ## Что добавлено
 
@@ -34,7 +34,7 @@ PipePipe и NewPipe: добавлены живая полоска просмот
 
 ## Установка
 
-1. Скачай APK со страницы [Releases](https://github.com/voltix-wsd/Silent-Youtube/releases/latest).
+1. Скачай [SilentYoutube_5.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk).
 2. Открой файл на телефоне и разреши установку из этого источника.
 
 Проверить, что APK настоящий, можно по отпечатку подписи (SHA‑256):
@@ -51,6 +51,7 @@ A7:F1:CC:7A:04:5D:B0:A8:4B:F6:50:C8:16:FD:E5:12:18:4D:AF:25:38:76:37:BA:6C:E0:C3
 | `plus/assets` | Кадры огня для полоски |
 | `app/smali_classes3` | Код самого приложения в smali, уже с нашими правками |
 | `app/smali_classes` | Ещё 133 класса приложения из `classes.dex`, без правок. Для чтения: сборка берёт `classes.dex` готовым |
+| `apk` | Готовое приложение |
 | `tools` | Скрипты сборки |
 | `build.sh` | Собирает APK одной командой |
 
@@ -72,10 +73,10 @@ export ANDROID_HOME=/путь/к/Android/Sdk
 ./build.sh
 ```
 
-Готовый файл появится в `build/SilentYoutube.apk`. Скрипт сам скачает APK из релиза build-5 и возьмёт из него всё
-недостающее. Можно дать свой APK: `./build.sh мой.apk`.
+Готовый файл появится в `build/SilentYoutube.apk`. Всё, чего нет в исходниках, скрипт возьмёт из APK
+в папке `apk`. Можно дать другой: `./build.sh мой.apk`.
 
-Подпись будет твоя, не наша, поэтому поверх релиза такая сборка не встанет: сначала удали приложение с телефона.
+Подпись будет твоя, не наша, поэтому поверх готового APK такая сборка не встанет: сначала удали приложение с телефона.
 Чтобы подписывать своим ключом, задай `KEYSTORE`, `KEY_PASS` и `KEY_ALIAS`.
 
 ## Лицензия
@@ -98,7 +99,7 @@ Silent Youtube is an Android app for watching YouTube, a modified version of Sil
 based on PipePipe and NewPipe. Added in December 2026: an animated progress bar (comet, fire, sparks, lightning), swipe up for more videos in full screen, automatic
 downloads of recommended videos tuned to your taste (off by default, works while the app is open), a glow around the picture and light haptics.
 
-- **Install:** get the APK from [Releases](https://github.com/voltix-wsd/Silent-Youtube/releases/latest). Android 7.0+, arm64.
+- **Install:** download [SilentYoutube_5.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk). Android 7.0+, arm64.
 - **Build:** set `ANDROID_HOME` (platform 35, build-tools 35.0.0, JDK 17+) and run `./build.sh`. The result is `build/SilentYoutube.apk`, signed with your own key.
 - **Source:** our code is in `plus/java`. The base app's Kotlin source is not available here, so its code is in `app` as smali.
 - **License:** our own code is public domain ([The Unlicense](plus/java/LICENSE)), do whatever you want with it. The app as a whole is GPL v3. The fire frames are covered by neither. See [LICENSE.md](LICENSE.md).
