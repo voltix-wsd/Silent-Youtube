@@ -160,6 +160,8 @@
 
     .line 59
     .line 60
+    invoke-static {p0}, Lsilent/youtube/plus/Timed;->clip(Lsilent/youtube/Clip;)V
+
     return-void
 .end method
 

@@ -5,7 +5,7 @@
 
 ![Огонь на полоске просмотра](screens/fire.gif)
 
-**[Скачать APK, сборка 5](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
+**[Скачать APK, сборка 6](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
 
 ## Что умеет
 
@@ -19,6 +19,12 @@
 **«Ещё видео» свайпом.** В полноэкранном режиме проведи вверх, и список выедет вслед за пальцем. При быстром
 листании он размывается.
 
+**Комментарии по временным меткам.** Под видео и под Shorts есть раздел с комментариями, где указано время: чем выше,
+тем позже момент. Включи «Следить за видео», и список сам листается к текущей минуте. Начнёшь листать пальцем, и слежение
+выключится. Нажми на время, чтобы перейти к моменту.
+
+![Раздел «По временным меткам»](screens/timestamps.png)
+
 **Автоскачивание.** Включи его в настройках, и приложение, пока открыто, само поставит на скачивание видео и Shorts
 из рекомендаций. Сколько, как часто, какой длины и только ли по Wi‑Fi, решаешь ты. Чтобы оно поняло твой вкус, есть
 калибровка: показывает по три видео, нажми на то, что нравится, и зажми то, что не нравится.
@@ -29,7 +35,7 @@
 
 ## Установка
 
-1. Скачай [SilentYoutube_5.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk).
+1. Скачай [SilentYoutube_6.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk).
 2. Открой файл на телефоне и разреши установку из этого источника.
 
 Проверить, что APK настоящий, можно по отпечатку подписи (SHA‑256):
@@ -88,9 +94,9 @@ export ANDROID_HOME=/путь/к/Android/Sdk
 ## English
 
 Silent Youtube is an Android app for watching YouTube, based on PipePipe and NewPipe. It has an animated progress bar (comet, fire, sparks, lightning), swipe up for more videos in full screen, automatic
-downloads of recommended videos tuned to your taste (off by default, works while the app is open), a glow around the picture and light haptics.
+downloads of recommended videos tuned to your taste (off by default, works while the app is open), a comment section sorted by timestamps that can follow the video (Shorts too), a glow around the picture and light haptics.
 
-- **Install:** download [SilentYoutube_5.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_5.apk). Android 7.0+, arm64.
+- **Install:** download [SilentYoutube_6.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk). Android 7.0+, arm64.
 - **Build:** set `ANDROID_HOME` (platform 35, build-tools 35.0.0, JDK 17+) and run `./build.sh`. The result is `build/SilentYoutube.apk`, signed with your own key.
 - **Source:** our code is in `plus/java`. The Kotlin source is not here: the rest of the app is in `app` as smali.
 - **License:** our own code is public domain ([The Unlicense](plus/java/LICENSE)), do whatever you want with it. The app as a whole is GPL v3. The fire frames are covered by neither. See [LICENSE.md](LICENSE.md).

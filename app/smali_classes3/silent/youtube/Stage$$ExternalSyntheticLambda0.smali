@@ -542,6 +542,15 @@
     .line 229
     .line 230
     .line 231
+    invoke-static {v1, v0, v7, v11}, Lsilent/youtube/plus/TimedUi;->list(Landroidx/compose/foundation/lazy/LazyListIntervalContent;Lsilent/youtube/Talk;Lsilent/youtube/Nav;Lkotlin/jvm/functions/Function2;)Z
+
+    move-result v3
+
+    if-eqz v3, :plus_timed
+
+    return-object v18
+
+    :plus_timed
     iget-object v3, v0, Lsilent/youtube/Talk;->parent:Lsilent/youtube/Note;
 
     .line 232

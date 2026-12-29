@@ -59,9 +59,9 @@ public final class PlusUi {
 
     // ---- small Compose kit ----
 
-    private interface Part { void draw(GapComposer c); }
+    interface Part { void draw(GapComposer c); }
 
-    private static void node(GapComposer c, MeasurePolicy policy, Modifier modifier, Part inside) {
+    static void node(GapComposer c, MeasurePolicy policy, Modifier modifier, Part inside) {
         int hash = Long.hashCode(c.compositeKeyHashCode);
         Object scope = c.currentCompositionLocalScope();
         Modifier m = AbsoluteAlignment.materializeModifier(c, modifier);
@@ -76,16 +76,16 @@ public final class PlusUi {
         c.end(true);
     }
 
-    private static void column(GapComposer c, Modifier m, Part inside) {
+    static void column(GapComposer c, Modifier m, Part inside) {
         node(c, ColumnKt.columnMeasurePolicy(OffsetKt.Top, Alignment$Companion.Start, c, 0), m, inside);
     }
 
-    private static void row(GapComposer c, Modifier m, Part inside) {
+    static void row(GapComposer c, Modifier m, Part inside) {
         node(c, RowKt.rowMeasurePolicy(new androidx.compose.foundation.layout.Arrangement$SpacedAligned(0f, true, null), Alignment$Companion.Top, c, 0), m, inside);
     }
 
     /** Content that redraws itself when a state it read changes. */
-    private static ComposableLambdaImpl part(GapComposer c, int key, Part inside) {
+    static ComposableLambdaImpl part(GapComposer c, int key, Part inside) {
         return Expect_jvmKt.rememberComposableLambda(key, new Function2() {
             @Override public Object invoke(Object composer, Object flags) {
                 inside.draw((GapComposer) composer);
@@ -94,7 +94,7 @@ public final class PlusUi {
         }, c);
     }
 
-    private static Function0 click(Runnable r) {
+    static Function0 click(Runnable r) {
         return new Function0() {
             @Override public Object invoke() {
                 r.run();
@@ -103,9 +103,9 @@ public final class PlusUi {
         };
     }
 
-    private interface Take { void take(Object v); }
+    interface Take { void take(Object v); }
 
-    private static Function1 take(Take t) {
+    static Function1 take(Take t) {
         return new Function1() {
             @Override public Object invoke(Object v) {
                 t.take(v);

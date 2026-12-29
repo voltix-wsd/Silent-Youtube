@@ -645,6 +645,10 @@
     .line 287
     move-result-object v1
 
+    invoke-static {v1, v3}, Lsilent/youtube/plus/TimedUi;->wide(Landroidx/compose/ui/Modifier;Lsilent/youtube/Talk;)Landroidx/compose/ui/Modifier;
+
+    move-result-object v1
+
     .line 288
     new-instance v8, Landroidx/compose/foundation/layout/Arrangement$SpacedAligned;
 
@@ -1039,6 +1043,8 @@
     .line 483
     invoke-static/range {v8 .. v17}, Lsilent/youtube/UiKt;->Pill(Ljava/lang/String;Landroidx/compose/ui/graphics/vector/ImageVector;ZLandroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Brush;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 
+    invoke-static {v3, v15}, Lsilent/youtube/plus/TimedUi;->pill(Lsilent/youtube/Talk;Landroidx/compose/runtime/Composer;)V
+
     .line 484
     .line 485
     .line 486
@@ -1060,6 +1066,8 @@
     .line 494
     .line 495
     move-result v1
+
+    const/4 v1, 0x0
 
     .line 496
     if-lez v1, :cond_f

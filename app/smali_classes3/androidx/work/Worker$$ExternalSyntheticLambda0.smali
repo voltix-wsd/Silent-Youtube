@@ -459,7 +459,7 @@
     mul-long/2addr v4, v1
 
     .line 205
-    invoke-virtual {v0, v4, v5}, Lsilent/youtube/Playback;->seek(J)V
+    invoke-static {v0, v4, v5}, Lsilent/youtube/plus/Timed;->seek(Lsilent/youtube/Playback;J)V
 
     .line 206
     .line 207

@@ -5325,6 +5325,8 @@
     .line 263
     .line 264
     .line 265
+    invoke-static {v1, v5, v13}, Lsilent/youtube/plus/TimedUi;->head(Lsilent/youtube/Talk;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/runtime/Composer;)V
+
     new-instance v4, Landroidx/compose/foundation/layout/LayoutWeightElement;
 
     .line 266
@@ -6125,6 +6127,12 @@
 
     .line 619
     check-cast v2, Lkotlin/jvm/functions/Function0;
+
+    move-object/from16 v3, p0
+
+    invoke-static {v3, v2}, Lsilent/youtube/plus/Timed;->guard(Lsilent/youtube/Talk;Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+
+    move-result-object v2
 
     .line 620
     .line 621
@@ -18640,7 +18648,7 @@
 
     .line 442
     .line 443
-    invoke-static/range {v0 .. v20}, Landroidx/compose/material3/TextKt;->Text-Nvy7gAk(Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/foundation/text/AutoSizeStepBased;JJLandroidx/compose/ui/text/style/TextAlign;JIZIILandroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;III)V
+    invoke-static/range {v0 .. v20}, Lsilent/youtube/plus/TimedUi;->heading(Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/foundation/text/AutoSizeStepBased;JJLandroidx/compose/ui/text/style/TextAlign;JIZIILandroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;III)V
 
     .line 444
     .line 445

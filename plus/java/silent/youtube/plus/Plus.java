@@ -32,7 +32,7 @@ import silent.youtube.Video;
 public final class Plus {
     static final String AUTO = "auto_on", WIFI = "auto_wifi", VIDEOS = "auto_videos", SHORTS = "auto_shorts", QUALITY = "auto_quality",
             EVERY = "auto_every", LONGEST = "auto_longest", BAR = "bar_colour", OLD = "bar_old",
-            STYLE = "bar_style", GLOW = "video_glow", TOUCH = "player_touch";
+            STYLE = "bar_style", GLOW = "video_glow", TOUCH = "player_touch", TIMED = "timed_follow";
     static final String PEACH = "FFB4A5", APP = "app";
 
     private static final Map<String, Prefs$Pref> prefs = new HashMap<>();
@@ -49,7 +49,7 @@ public final class Plus {
         if (p == null) {
             switch (key) {
                 case OLD: case AUTO: p = Prefs.flag(key, false); break;
-                case WIFI: case TOUCH: p = Prefs.flag(key, true); break;
+                case WIFI: case TOUCH: case TIMED: p = Prefs.flag(key, true); break;
                 case VIDEOS: p = Prefs.text(key, "3"); break;
                 case SHORTS: p = Prefs.text(key, "10"); break;
                 case QUALITY: p = Prefs.text(key, "720"); break;

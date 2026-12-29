@@ -183,6 +183,16 @@
     .line 1
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    invoke-static {p0, p1}, Lsilent/youtube/plus/Timed;->rate(Lsilent/youtube/Note;Lsilent/youtube/Rate;)Z
+
+    move-result v0
+
+    if-eqz v0, :plus_rate
+
+    return-void
+
+    :plus_rate
+
     .line 2
     .line 3
     .line 4
