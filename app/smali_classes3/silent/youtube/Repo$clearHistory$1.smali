@@ -124,6 +124,8 @@
     .line 24
     invoke-virtual {p1}, Lsilent/youtube/LastPage;->forget()V
 
+    invoke-static {}, Lsilent/youtube/plus/Auto;->forget()V
+
     .line 25
     .line 26
     .line 27

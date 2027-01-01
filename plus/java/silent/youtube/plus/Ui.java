@@ -1,5 +1,6 @@
 package silent.youtube.plus;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
@@ -14,10 +15,12 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.content.res.ColorStateList;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewOutlineProvider;
+import android.view.WindowInsetsController;
 import android.widget.TextView;
 
 /** Bits shared by the plain views. */
@@ -53,6 +56,25 @@ final class Ui {
         t.setIncludeFontPadding(false);
         t.setEllipsize(TextUtils.TruncateAt.END);
         return t;
+    }
+
+    /** Light icons of the system bars while a dark page is open; returns what has to be given back at the end. */
+    static int bars(Activity a, boolean on, int old) {
+        View d = a.getWindow().getDecorView();
+        // below Android 15 the app itself uses the old flags; mixing both ways would lock its icons
+        if (Build.VERSION.SDK_INT >= 35) {
+            WindowInsetsController c = d.getWindowInsetsController();
+            if (c == null) return old;
+            int both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            if (on) old = c.getSystemBarsAppearance() & both;
+            c.setSystemBarsAppearance(on ? 0 : old, both);
+        } else {
+            int both = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+            int v = d.getSystemUiVisibility();
+            if (on) old = v & both;
+            d.setSystemUiVisibility(v & ~both | (on ? 0 : old));
+        }
+        return old;
     }
 
     /** A picture that fills its box, cropping the edges. */

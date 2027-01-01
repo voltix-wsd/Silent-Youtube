@@ -932,6 +932,16 @@
 .method public final loadMainStorage(ILjava/lang/String;)Lorg/schabi/newpipe/streams/io/StoredDirectoryHelper;
     .locals 5
 
+    invoke-static {p0, p2}, Lsilent/youtube/plus/Keep;->main(Landroid/content/Context;Ljava/lang/String;)Lorg/schabi/newpipe/streams/io/StoredDirectoryHelper;
+
+    move-result-object v0
+
+    if-eqz v0, :plus_own
+
+    return-object v0
+
+    :plus_own
+
     .line 1
     iget-object v0, p0, Lus/shandian/giga/service/DownloadManagerService;->mPrefs:Landroid/content/SharedPreferences;
 

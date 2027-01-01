@@ -431,7 +431,7 @@
     .line 196
     .line 197
     .line 198
-    invoke-virtual {v1, v5}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+    invoke-static {v1, v5, v8}, Lsilent/youtube/plus/Keep;->done(Landroid/content/Context;Landroid/content/Intent;Lus/shandian/giga/get/DownloadMission;)V
 
     .line 199
     .line 200

@@ -5,7 +5,6 @@ import android.database.Cursor;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -36,6 +35,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfo;
 import org.schabi.newpipe.util.ExtractorHelper;
 import silent.youtube.Account;
 import silent.youtube.Choice;
+import silent.youtube.Clip;
 import silent.youtube.DataKt;
 import silent.youtube.Downloads;
 import silent.youtube.Engine;
@@ -99,8 +99,6 @@ public final class Auto {
     private static boolean mobile;
     /** Ids handed to the downloader by this class and not seen by it yet. */
     private static final Set<String> sent = Collections.synchronizedSet(new HashSet<>());
-    /** "Download right now" waits for the answer about the storage access. */
-    static boolean wanted;
     private static final Runnable look = Auto::look;
 
     /** Watches the network for as long as the process lives. */
@@ -122,13 +120,6 @@ public final class Auto {
     static void network() {
         main.removeCallbacks(look);
         main.post(look);
-    }
-
-    /** Back from the question about the storage access. */
-    static void allowed() {
-        if (!wanted) return;
-        wanted = false;
-        run(true);
     }
 
     /** Pauses the automatic downloads when Wi-Fi turned into mobile data and lets them go on later. Main thread. */
@@ -169,6 +160,7 @@ public final class Auto {
         String is = id(d.source);
         if (sent.remove(is)) {
             list.add(d);
+            if (viewed.contains(is)) main.postDelayed(() -> drop(Collections.singleton(is)), 1000);
             return;
         }
         Set<String> own = Plus.done();
@@ -262,6 +254,7 @@ public final class Auto {
         work.execute(() -> {
             try {
                 connect();
+                drop(seen());
             } catch (Throwable e) {
                 Log.w(TAG, "queue", e);
                 return;
@@ -293,7 +286,7 @@ public final class Auto {
         });
     }
 
-    private static void connect() throws Exception {
+    static synchronized void connect() throws Exception {
         if (manager != null) return;
         Object b = JobKt.runBlocking(EmptyCoroutineContext.INSTANCE, new Function2() {
             @Override public Object invoke(Object scope, Object then) { return Downloads.INSTANCE.service((ContinuationImpl) then); }
@@ -345,7 +338,6 @@ public final class Auto {
 
     private static String portion(boolean asked) throws Exception {
         boolean pending = Plus.prefs().getBoolean("plus_auto_asked", false);
-        if (Downloads.needsPermission(App.app)) return Mix.tr("Нужен доступ к памяти телефона", "Storage access is needed", "Потрібен доступ до пам’яті телефону");
         if (Plus.flag(Plus.WIFI) && Engine.metered()) return asked ? Mix.tr("Сейчас нет Wi‑Fi. Подключись к нему или выключи «Только по Wi‑Fi»", "No Wi‑Fi now. Connect to it or turn off Wi‑Fi only",
                 "Зараз немає Wi‑Fi. Підключись до нього або вимкни «Лише через Wi‑Fi»") : Mix.tr("Жду Wi‑Fi", "Waiting for Wi‑Fi", "Чекаю на Wi‑Fi");
         int wantVideos = Plus.number(Plus.VIDEOS), wantShorts = Plus.number(Plus.SHORTS);
@@ -368,6 +360,7 @@ public final class Auto {
         for (int kind = 0; kind < 2 && !stopped; kind++) for (Video v : plans.get(kind)) {
             if (got[kind] >= (kind == 0 ? wantVideos : wantShorts)) break;
             if (!Mix.getVisible() || !pending && !Plus.flag(Plus.AUTO) || Plus.flag(Plus.WIFI) && Engine.metered()) { stopped = true; break; }
+            if (viewed.contains(v.getId())) continue;
             long size = size(v);
             if (size > room) { tight = true; continue; }
             if (!save(v)) {
@@ -442,7 +435,7 @@ public final class Auto {
 
     /** Bytes that may still be filled: a gigabyte always stays free, and what is already queued is counted. */
     private static long room() {
-        long free = Environment.getExternalStorageDirectory().getUsableSpace() - (1L << 30);
+        long free = Keep.own(App.app, false).getUsableSpace() - (1L << 30);
         Map<String, Long> guess = weights();
         for (Object o : manager.snapshot()) if (o instanceof DownloadMission && !((DownloadMission) o).isFinished()) {
             DownloadMission d = (DownloadMission) o;
@@ -469,14 +462,75 @@ public final class Auto {
     private static Set<String> known() {
         Set<String> out = new HashSet<>(Plus.done());
         for (Object o : Downloads.getItems()) out.add(id(((Saved) o).url));
-        try (Cursor c = Repo.getDb().query("SELECT s.url FROM stream_history h INNER JOIN streams s ON s.uid = h.stream_id"
-                + " WHERE s.service_id = " + Repo.sid + " ORDER BY h.access_date DESC LIMIT 600", (Object[]) null)) {
+        out.addAll(seen());
+        out.remove("");
+        return out;
+    }
+
+    // ---- what was watched: that is not downloaded by itself ----
+
+    private static final String CLIPS = "plus_auto_seen";
+    /** Everything started since the app was opened, with the history switched off too; never leaves the memory. */
+    private static final Set<String> viewed = Collections.synchronizedSet(new HashSet<>());
+
+    /** Ids of all watched videos and shorts. */
+    private static Set<String> seen() {
+        Set<String> out = new HashSet<>(Arrays.asList(Plus.prefs().getString(CLIPS, "").split(",")));
+        synchronized (viewed) { out.addAll(viewed); }
+        try (Cursor c = Repo.getDb().query("SELECT url FROM streams WHERE service_id = " + Repo.sid + " AND uid IN (SELECT stream_id FROM stream_history)", (Object[]) null)) {
             while (c.moveToNext()) out.add(id(c.getString(0)));
         } catch (RuntimeException e) {
             Log.w(TAG, "history", e);
         }
         out.remove("");
         return out;
+    }
+
+    /** A video has begun to play. Main thread. */
+    public static void begun(StreamInfo info) { view(info.getId()); }
+
+    /** A short plays or stops. The app's history does not know shorts, so they get their own list. Main thread. */
+    public static void clip(Clip clip, boolean plays) {
+        Video v = (Video) clip.video$delegate.getValue();
+        if (!plays || !clip.on || v == null || v.getId().isEmpty()) return;
+        view(v.getId());
+        if (Prefs.getIncognito() || !Boolean.TRUE.equals(Prefs.getHistory().state.getValue())) return;
+        List<String> all = new ArrayList<>(Arrays.asList(Plus.prefs().getString(CLIPS, "").split(",")));
+        if (all.contains(v.getId())) return;
+        all.remove("");
+        all.add(v.getId());
+        Plus.prefs().edit().putString(CLIPS, String.join(",", all.subList(Math.max(0, all.size() - 3000), all.size()))).apply();
+    }
+
+    private static void view(String id) {
+        if (id == null || id.isEmpty() || !viewed.add(id) || manager == null || !Plus.done().contains(id)) return;
+        new Thread(() -> drop(Collections.singleton(id)), "plus-drop").start();
+    }
+
+    /** The history was cleared. */
+    public static void forget() {
+        viewed.clear();
+        Plus.prefs().edit().remove(CLIPS).apply();
+    }
+
+    /** Takes watched videos out of the automatic queue; what has begun to download is finished, what the user paused stays. */
+    private static void drop(Set<String> ids) {
+        DownloadManager m = manager;
+        if (m == null || ids.isEmpty()) return;
+        boolean any = false;
+        synchronized (m) {
+            Set<String> own = Plus.done(), paused = paused();
+            for (Object o : new ArrayList<Object>(m.mMissionsPending)) {
+                DownloadMission d = (DownloadMission) o;
+                String is = id(d.source);
+                if (!ids.contains(is) || !own.contains(is) || paused.contains(is) || d.running || d.done > 0 || d.psState != 0 || d.isFinished()) continue;
+                m.mMissionsPending.remove(d);
+                d.delete();
+                main.post(() -> held.remove(d));
+                any = true;
+            }
+        }
+        if (any) Downloads.access$look();
     }
 
     private static String id(String url) {

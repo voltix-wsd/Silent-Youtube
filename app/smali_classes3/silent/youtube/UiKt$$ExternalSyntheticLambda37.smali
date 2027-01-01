@@ -4778,6 +4778,10 @@
     .line 1670
     .line 1671
     :cond_32
+    invoke-static {v2}, Lsilent/youtube/plus/Hq;->rows(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v2
+
     invoke-interface {v2}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
     .line 1672
@@ -4845,6 +4849,10 @@
     .line 1703
     .line 1704
     :goto_24
+    invoke-static {v2, v4}, Lsilent/youtube/plus/Hq;->note(Lorg/schabi/newpipe/extractor/stream/VideoStream;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
     move-object/from16 v18, v4
 
     .line 1705

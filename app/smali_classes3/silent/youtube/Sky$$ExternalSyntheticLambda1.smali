@@ -1104,6 +1104,10 @@
     .line 508
     iget-object v1, p0, Lsilent/youtube/Saved;->file:Ljava/lang/String;
 
+    invoke-static {v1}, Lsilent/youtube/plus/Keep;->now(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     .line 509
     .line 510
     if-nez v1, :cond_9

@@ -452,6 +452,8 @@
 .method public final onIsPlayingChanged(Z)V
     .locals 0
 
+    invoke-static {p0, p1}, Lsilent/youtube/plus/Auto;->clip(Lsilent/youtube/Clip;Z)V
+
     .line 1
     iget-object p0, p0, Lsilent/youtube/Clip;->playing$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;
 

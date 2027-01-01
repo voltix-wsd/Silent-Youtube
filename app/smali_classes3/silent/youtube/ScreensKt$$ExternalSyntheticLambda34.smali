@@ -188,6 +188,12 @@
     .line 60
     move-result-object v7
 
+    iget-object v1, v0, Lsilent/youtube/ScreensKt$$ExternalSyntheticLambda34;->f$0:Lsilent/youtube/Video;
+
+    invoke-static {v7, v1}, Lsilent/youtube/plus/Gallery;->title(Ljava/lang/String;Lsilent/youtube/Video;)Ljava/lang/String;
+
+    move-result-object v7
+
     .line 61
     invoke-static {v13}, Lsilent/youtube/LookKt;->getPal(Landroidx/compose/runtime/Composer;)Lsilent/youtube/Palette;
 

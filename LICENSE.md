@@ -16,7 +16,7 @@
 
 Silent Youtube сделан на основе [PipePipe](https://github.com/InfinityLoop1308/PipePipe)
 и [NewPipe](https://github.com/TeamNewPipe/NewPipe). Их код мы изменили,
-последний раз в декабре 2026 года. Для него выбрана лицензия [GNU GPL v3](COPYING), и поменять чужую лицензию
+последний раз в январе 2027 года. Для него выбрана лицензия [GNU GPL v3](COPYING), и поменять чужую лицензию
 мы не можем. Поэтому под GPL v3 идут папка `app` и готовый APK, кроме кадров огня, о них ниже.
 
 Менять, форкать и перезаливать приложение тоже можно, в том числе за деньги. Условия такие:
@@ -43,7 +43,7 @@ Silent Youtube сделан на основе [PipePipe](https://github.com/Infi
 [The Unlicense](plus/java/LICENSE). Modify it, fork it, re-upload it, sell it. No permission or credit needed.
 No warranty.
 
-**The app as a whole** is based on PipePipe and NewPipe, whose code we changed, most recently in December 2026.
+**The app as a whole** is based on PipePipe and NewPipe, whose code we changed, most recently in January 2027.
 The `app` folder and the APK, except the fire frames, are under the [GNU GPL v3](COPYING). You may modify, fork and re-upload the app as
 well, as long as you publish the source of your version, keep it under GPL v3 with the license text, keep the
 authors' copyright and no-warranty notices, and say that it was changed and when.

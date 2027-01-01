@@ -1336,6 +1336,20 @@
 .method public static getResolutionAndCodecIndex(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)I
     .locals 9
 
+    invoke-static {p0}, Lsilent/youtube/plus/Hq;->is(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :plus_own
+
+    invoke-static {p2}, Lsilent/youtube/plus/Hq;->index(Ljava/util/List;)I
+
+    move-result v0
+
+    return v0
+
+    :plus_own
+
     .line 1
     invoke-interface {p2}, Ljava/util/List;->isEmpty()Z
 

@@ -145,6 +145,10 @@
 
     .line 66
     :cond_1
+    iget-object p1, p0, Lus/shandian/giga/service/DownloadManagerService$DownloadManagerBinder;->this$0:Lus/shandian/giga/service/DownloadManagerService;
+
+    invoke-static {p1}, Lsilent/youtube/plus/Keep;->begin(Lus/shandian/giga/service/DownloadManagerService;)V
+
     new-instance p1, Lsilent/youtube/Downloads$bind$1$$ExternalSyntheticLambda0;
 
     .line 67

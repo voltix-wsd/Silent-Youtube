@@ -5,7 +5,7 @@
 
 ![Огонь на полоске просмотра](screens/fire.gif)
 
-**[Скачать APK, сборка 6](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
+**[Скачать Silent Youtube Release 1.0](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_1.0.apk)** · Android 7.0 и новее, процессор arm64 · [English](#english)
 
 ## Что умеет
 
@@ -27,7 +27,19 @@
 
 **Автоскачивание.** Включи его в настройках, и приложение, пока открыто, само поставит на скачивание видео и Shorts
 из рекомендаций. Сколько, как часто, какой длины и только ли по Wi‑Fi, решаешь ты. Чтобы оно поняло твой вкус, есть
-калибровка: показывает по три видео, нажми на то, что нравится, и зажми то, что не нравится.
+калибровка: показывает по три видео, нажми на то, что нравится, и зажми то, что не нравится. Просмотренное не качает.
+
+**Скачанное спрятано.** Скачанные видео не появляются в других приложениях, когда выбираешь, что загрузить. Возле них
+стоит зелёная галочка. Видео из прошлых версий переедут в новую папку сами при первом запуске. Если удалить приложение,
+скрытые видео удалятся вместе с ним.
+
+**В галерею.** Нажми три точки возле видео и «Сохранить в галерею». Можно выбрать качество или только звук
+(он ляжет в папку «Музыка»), размер написан рядом.
+
+**1080p Premium.** Пункт в выборе качества. Это имитация: он включает 1440p, а если его нет или телефон не тянет, 1080p
+с самым большим битрейтом.
+
+![Перенос видео, галочка, сохранение в галерею и выбор качества](screens/downloads.png)
 
 **Подсветка вокруг видео.** В полноэкранном режиме цвета картинки мягко светят на чёрные поля.
 
@@ -35,7 +47,7 @@
 
 ## Установка
 
-1. Скачай [SilentYoutube_6.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk).
+1. Скачай [SilentYoutube_1.0.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_1.0.apk).
 2. Открой файл на телефоне и разреши установку из этого источника.
 
 Проверить, что APK настоящий, можно по отпечатку подписи (SHA‑256):
@@ -75,6 +87,7 @@ export ANDROID_HOME=/путь/к/Android/Sdk
 в папке `apk`. Можно дать другой: `./build.sh мой.apk`.
 
 Подпись будет твоя, не наша, поэтому поверх готового APK такая сборка не встанет: сначала удали приложение с телефона.
+Скрытые видео удалятся вместе с ним, так что нужные сохрани в галерею.
 Чтобы подписывать своим ключом, задай `KEYSTORE`, `KEY_PASS` и `KEY_ALIAS`.
 
 ## Лицензия
@@ -94,9 +107,12 @@ export ANDROID_HOME=/путь/к/Android/Sdk
 ## English
 
 Silent Youtube is an Android app for watching YouTube, based on PipePipe and NewPipe. It has an animated progress bar (comet, fire, sparks, lightning), swipe up for more videos in full screen, automatic
-downloads of recommended videos tuned to your taste (off by default, works while the app is open), a comment section sorted by timestamps that can follow the video (Shorts too), a glow around the picture and light haptics.
+downloads of recommended videos tuned to your taste (off by default, works while the app is open, skips what you have watched), a comment section sorted by timestamps that can follow the video (Shorts too), a glow around the picture and light haptics.
+Downloaded videos are hidden from other apps and marked with a green tick; videos from older versions move there at the first start. Hidden videos are deleted together with the app.
+The three dots menu saves a video to the gallery in the quality you choose, or only its sound to the Music folder; sizes are shown.
+"1080p Premium" is an imitation: it plays 1440p or, if there is none or the phone cannot decode it, the 1080p stream with the highest bitrate.
 
-- **Install:** download [SilentYoutube_6.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_6.apk). Android 7.0+, arm64.
+- **Install:** download [SilentYoutube_1.0.apk](https://github.com/voltix-wsd/Silent-Youtube/raw/main/apk/SilentYoutube_1.0.apk). Android 7.0+, arm64.
 - **Build:** set `ANDROID_HOME` (platform 35, build-tools 35.0.0, JDK 17+) and run `./build.sh`. The result is `build/SilentYoutube.apk`, signed with your own key.
 - **Source:** our code is in `plus/java`. The Kotlin source is not here: the rest of the app is in `app` as smali.
 - **License:** our own code is public domain ([The Unlicense](plus/java/LICENSE)), do whatever you want with it. The app as a whole is GPL v3. The fire frames are covered by neither. See [LICENSE.md](LICENSE.md).

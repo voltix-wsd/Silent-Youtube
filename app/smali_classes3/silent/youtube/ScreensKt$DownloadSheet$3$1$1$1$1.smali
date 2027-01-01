@@ -388,6 +388,12 @@
     .line 119
     move-result-object p1
 
+    iget-object v0, p0, Lsilent/youtube/ScreensKt$DownloadSheet$3$1$1$1$1;->$x:Lsilent/youtube/Choice;
+
+    invoke-static {p1, v0}, Lsilent/youtube/plus/Gallery;->begun(Ljava/lang/String;Lsilent/youtube/Choice;)Ljava/lang/String;
+
+    move-result-object p1
+
     .line 120
     const-string v0, "View"
 

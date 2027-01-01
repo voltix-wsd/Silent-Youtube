@@ -27189,7 +27189,9 @@
 
     move-object/from16 v20, v5
 
-    invoke-static/range {v15 .. v22}, Lsilent/youtube/Mix;->Side-cf5BqRc(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;JLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+    invoke-static {v9}, Lsilent/youtube/plus/Tick;->next(Lsilent/youtube/Video;)V
+
+    invoke-static/range {v15 .. v22}, Lsilent/youtube/plus/Tick;->side(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;JLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 
     if-eqz v39, :cond_45
 
@@ -52394,6 +52396,10 @@
     move-result-object v0
 
     .line 88
+    invoke-static {v0}, Lsilent/youtube/plus/Hq;->sizes(Ljava/util/List;)Ljava/util/List;
+
+    move-result-object v0
+
     return-object v0
 .end method
 

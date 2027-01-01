@@ -1129,6 +1129,8 @@
     .line 538
     invoke-static/range {v15 .. v24}, Lsilent/youtube/UiKt;->SheetLine-FHprtrg(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ljava/lang/String;ZJLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 
+    invoke-static {v2, v0, v3}, Lsilent/youtube/plus/Gallery;->line(Ljava/lang/Object;Ljava/lang/Object;Landroidx/compose/runtime/Composer;)V
+
     .line 539
     .line 540
     .line 541

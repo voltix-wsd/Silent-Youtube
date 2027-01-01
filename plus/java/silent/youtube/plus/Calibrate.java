@@ -186,23 +186,7 @@ public final class Calibrate extends LinearLayout {
         post(() -> inset(home.getWindow().getDecorView().getRootWindowInsets()));
     }
 
-    /** Light status bar icons while the dark page is open. */
-    private void bars(boolean on) {
-        View d = home.getWindow().getDecorView();
-        // below Android 15 the app itself uses the old flags; mixing both ways would lock its icons
-        if (Build.VERSION.SDK_INT >= 35) {
-            android.view.WindowInsetsController c = d.getWindowInsetsController();
-            if (c == null) return;
-            int both = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            if (on) oldBars = c.getSystemBarsAppearance() & both;
-            c.setSystemBarsAppearance(on ? 0 : oldBars, both);
-        } else {
-            int both = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
-            int v = d.getSystemUiVisibility();
-            if (on) oldBars = v & both;
-            d.setSystemUiVisibility(v & ~both | (on ? 0 : oldBars));
-        }
-    }
+    private void bars(boolean on) { oldBars = Ui.bars(home, on, oldBars); }
 
     // ---- rounds ----
 

@@ -1,6 +1,5 @@
 package silent.youtube.plus;
 
-import android.Manifest;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
@@ -19,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import silent.youtube.App;
-import silent.youtube.Downloads;
 import silent.youtube.Entry;
 import silent.youtube.Feed;
 import silent.youtube.LookKt;
@@ -129,13 +127,22 @@ public final class Plus {
         return a == null || a.isFinishing() || a.isDestroyed() ? null : a;
     }
 
+    /** True when the system question about the storage was shown: only the gallery needs it, and only up to Android 10. */
+    static boolean askStorage() {
+        Activity a = activity();
+        if (a == null || !Keep.blocked(a)) return false;
+        a.requestPermissions(new String[] {android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7301);
+        return true;
+    }
+
     /** Called from the activity's onCreate, after the settings are read. */
     public static void attach(Activity a) {
         // every setting is created here, on the main thread, before anything can read it in the background
-        for (String k : new String[] {AUTO, WIFI, VIDEOS, SHORTS, QUALITY, EVERY, LONGEST, BAR, OLD, STYLE, GLOW, TOUCH}) pref(k);
+        for (String k : new String[] {AUTO, WIFI, VIDEOS, SHORTS, QUALITY, EVERY, LONGEST, BAR, OLD, STYLE, GLOW, TOUCH, TIMED}) pref(k);
         said();
         MoreSheet.drop();
         Calibrate.drop();
+        Moving.drop();
         home = new WeakReference<>(a);
         if (watching) return;
         watching = true;
@@ -146,7 +153,7 @@ public final class Plus {
         a.getApplication().registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity x, Bundle b) {}
             @Override public void onActivityStarted(Activity x) { if (x.getClass() == own) Glow.wake(); }
-            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Auto.allowed(); } }
+            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Keep.look(); Keep.start(); } }
             @Override public void onActivityPaused(Activity x) {}
             @Override public void onActivityStopped(Activity x) {}
             @Override public void onActivitySaveInstanceState(Activity x, Bundle b) {}
@@ -154,39 +161,37 @@ public final class Plus {
                 if (home.get() != x) return;
                 MoreSheet.drop();
                 Calibrate.drop();
+                Moving.drop();
             }
         });
     }
 
     /** The back button; true when one of the added layers used it. */
-    public static boolean back() { return Calibrate.back() || MoreSheet.back(); }
+    public static boolean back() { return Moving.back() || Calibrate.back() || MoreSheet.back(); }
 
     /** The app went to the small window or came back from it: only the video belongs there. */
     public static void small(boolean on) {
         if (on) MoreSheet.drop();
         Calibrate.hide(on);
+        Moving.hide(on);
     }
 
     /** A link, a notification or a shortcut opens something under the added layers. */
     public static void follow(Intent i) {
         if (i == null || i.getAction() == null || Intent.ACTION_MAIN.equals(i.getAction())) return;
+        Moving.back();
         Calibrate.leave();
         MoreSheet.drop();
     }
 
     /** The app has just coloured the system bar icons. */
-    public static void bars() { Calibrate.dark(); }
+    public static void bars() {
+        Calibrate.dark();
+        Moving.dark();
+    }
 
     /** The player left the full screen. */
     public static void full(boolean on) { if (!on) MoreSheet.drop(); }
-
-    /** True when the system question about the storage was shown. */
-    static boolean askStorage() {
-        Activity a = activity();
-        if (a == null || !Downloads.needsPermission(a)) return false;
-        a.requestPermissions(new String[] {Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7301);
-        return true;
-    }
 
     /** Videos of the home page that is already loaded; empty when it is not. Main thread. */
     static List<Video> home(Video except) {

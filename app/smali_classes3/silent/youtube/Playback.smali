@@ -721,6 +721,8 @@
     .line 6
     sput-boolean v0, Lsilent/youtube/Playback;->noted:Z
 
+    invoke-static {p0}, Lsilent/youtube/plus/Auto;->begun(Lorg/schabi/newpipe/extractor/stream/StreamInfo;)V
+
     .line 7
     .line 8
     sget-object v0, Lsilent/youtube/Repo;->INSTANCE:Lsilent/youtube/Repo;
@@ -1264,6 +1266,10 @@
 
     .line 156
     :goto_3
+    invoke-static {v2}, Lsilent/youtube/plus/Hq;->label(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
     sget-object p3, Lsilent/youtube/Playback;->quality$delegate:Landroidx/compose/runtime/ParcelableSnapshotMutableState;
 
     .line 157
@@ -5170,6 +5176,8 @@
 
 .method public final onPlayerError(Lcom/google/android/exoplayer2/PlaybackException;)V
     .locals 6
+
+    invoke-static {p1}, Lsilent/youtube/plus/Hq;->failed(Lcom/google/android/exoplayer2/PlaybackException;)V
 
     .line 1
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;

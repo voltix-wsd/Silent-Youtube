@@ -7,11 +7,13 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
+import android.view.TouchDelegate;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -352,7 +354,21 @@ public final class MoreSheet extends FrameLayout {
         TextView sub = Ui.text(c, s.toString(), 12, 0xB3FFFFFF, false);
         sub.setSingleLine();
         sub.setPadding(0, Ui.dp(c, 3), 0, 0);
-        words.addView(sub);
+        if (Tick.has(v)) {
+            LinearLayout line = new LinearLayout(c);
+            line.setGravity(Gravity.BOTTOM);
+            View mark = new Tick.Mark(c);
+            // as big for a finger as the other ticks; a miss would open the video
+            f.addOnLayoutChangeListener((z, a, b, e, g, h, i, j, k) -> {
+                Rect r = new Rect(0, 0, mark.getWidth(), mark.getHeight());
+                f.offsetDescendantRectToMyCoords(mark, r);
+                r.inset(-Ui.dp(c, 14), -Ui.dp(c, 14));
+                f.setTouchDelegate(new TouchDelegate(r, mark));
+            });
+            line.addView(mark, new LinearLayout.LayoutParams(Ui.dp(c, 19), Ui.dp(c, 18)));
+            line.addView(sub);
+            words.addView(line);
+        } else words.addView(sub);
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(0, -2, 1);
         wp.leftMargin = Ui.dp(c, 9);
         row.addView(words, wp);

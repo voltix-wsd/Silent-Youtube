@@ -401,6 +401,12 @@
     .line 127
     .line 128
     :goto_1
+    iget-object v6, v0, Lsilent/youtube/Downloads$save$2;->$c:Lsilent/youtube/Choice;
+
+    invoke-static {v2, v6}, Lsilent/youtube/plus/Keep;->dir(Lorg/schabi/newpipe/streams/io/StoredDirectoryHelper;Lsilent/youtube/Choice;)Lorg/schabi/newpipe/streams/io/StoredDirectoryHelper;
+
+    move-result-object v2
+
     if-nez v2, :cond_5
 
     .line 129
@@ -974,6 +980,10 @@
     .line 400
     .line 401
     .line 402
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lsilent/youtube/plus/Keep;->name(Lorg/schabi/newpipe/streams/io/StoredDirectoryHelper;Ljava/lang/String;)Ljava/lang/String;
+
     move-result-object v3
 
     .line 403

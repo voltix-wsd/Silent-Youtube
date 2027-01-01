@@ -950,7 +950,9 @@
 
     .line 214
     .line 215
-    iget-object v2, v2, Lsilent/youtube/Saved;->file:Ljava/lang/String;
+    invoke-static {v2}, Lsilent/youtube/plus/Keep;->scan(Lsilent/youtube/Saved;)Ljava/lang/String;
+
+    move-result-object v2
 
     .line 216
     .line 217

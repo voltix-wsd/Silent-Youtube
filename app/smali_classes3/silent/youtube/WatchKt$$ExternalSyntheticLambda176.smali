@@ -3185,6 +3185,9 @@
     .line 1550
     .line 1551
     :goto_13
+    move-object/from16 v5, v27
+
+    invoke-static {v5, v1}, Lsilent/youtube/plus/Tick;->titled(Landroidx/compose/runtime/Composer;Lsilent/youtube/Video;)V
     invoke-virtual/range {v27 .. v27}, Landroidx/compose/runtime/GapComposer;->endNode()V
 
     .line 1552

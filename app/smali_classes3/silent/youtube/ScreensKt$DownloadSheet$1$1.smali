@@ -325,7 +325,9 @@
 
     .line 55
     .line 56
-    invoke-static {v0}, Lsilent/youtube/Downloads;->needsPermission(Landroid/content/Context;)Z
+    iget-object v9, v1, Lsilent/youtube/ScreensKt$DownloadSheet$1$1;->$v:Lsilent/youtube/Video;
+
+    invoke-static {v0, v9}, Lsilent/youtube/plus/Gallery;->asks(Landroid/content/Context;Lsilent/youtube/Video;)Z
 
     .line 57
     .line 58

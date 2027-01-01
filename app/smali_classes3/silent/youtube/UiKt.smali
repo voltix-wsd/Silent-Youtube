@@ -8066,6 +8066,8 @@
     .line 174
     invoke-static {v10, v5, v6}, Landroidx/compose/runtime/Updater;->set-impl(Landroidx/compose/runtime/Composer;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)V
 
+    invoke-static {v10, v0}, Lsilent/youtube/plus/Tick;->tick(Landroidx/compose/runtime/Composer;Lsilent/youtube/Video;)V
+
     .line 175
     .line 176
     .line 177
@@ -24202,6 +24204,7 @@
 
     .line 800
     :goto_11
+    invoke-static {v12, v1}, Lsilent/youtube/plus/Tick;->corner(Landroidx/compose/runtime/Composer;Lsilent/youtube/Video;)V
     invoke-virtual {v12, v11}, Landroidx/compose/runtime/GapComposer;->end(Z)V
 
     .line 801
@@ -27469,6 +27472,8 @@
     .line 695
     .line 696
     invoke-virtual {v9, v10}, Landroidx/compose/runtime/GapComposer;->startReplaceGroup(I)V
+
+    invoke-static {v9, v2}, Lsilent/youtube/plus/Tick;->alone(Landroidx/compose/runtime/Composer;Lsilent/youtube/Video;)V
 
     .line 697
     .line 698
@@ -35143,7 +35148,9 @@
 
     move-object/from16 v5, v38
 
-    invoke-static/range {v9 .. v29}, Landroidx/compose/material3/TextKt;->Text-Nvy7gAk(Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/foundation/text/AutoSizeStepBased;JJLandroidx/compose/ui/text/style/TextAlign;JIZIILandroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;III)V
+    move-object/from16 v30, v6
+
+    invoke-static/range {v9 .. v30}, Lsilent/youtube/plus/Tick;->meta(Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/foundation/text/AutoSizeStepBased;JJLandroidx/compose/ui/text/style/TextAlign;JIZIILandroidx/compose/ui/text/TextStyle;Landroidx/compose/runtime/Composer;IIILsilent/youtube/Video;)V
 
     move-object/from16 v9, v26
 
@@ -35162,6 +35169,8 @@
 
     .line 102
     invoke-virtual {v9, v10}, Landroidx/compose/runtime/GapComposer;->startReplaceGroup(I)V
+
+    invoke-static {v9, v6}, Lsilent/youtube/plus/Tick;->alone(Landroidx/compose/runtime/Composer;Lsilent/youtube/Video;)V
 
     goto :goto_1c
 

@@ -2183,15 +2183,15 @@
     .line 1070
     .line 1071
     .line 1072
-    const-string v0, "Version 9.0"
+    const-string v0, "Release 1.0"
 
     .line 1073
     .line 1074
-    const-string v2, "\u0412\u0435\u0440\u0441\u0456\u044f 9.0"
+    const-string v2, "Release 1.0"
 
     .line 1075
     .line 1076
-    const-string v3, "\u0412\u0435\u0440\u0441\u0438\u044f 9.0"
+    const-string v3, "Release 1.0"
 
     .line 1077
     .line 1078

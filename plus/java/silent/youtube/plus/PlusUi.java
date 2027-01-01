@@ -183,10 +183,8 @@ public final class PlusUi {
                             "Нові відео з рекомендацій самі стають у чергу, коли відкриваєш застосунок"),
                     Plus.flag(Plus.AUTO), take(v -> {
                         Plus.pref(Plus.AUTO).setValue(v);
-                        if (Boolean.TRUE.equals(v)) {
-                            Plus.askStorage();
-                            Auto.wake();
-                        } else if (!Auto.busy()) Plus.say("");
+                        if (Boolean.TRUE.equals(v)) Auto.wake();
+                        else if (!Auto.busy()) Plus.say("");
                     }), g, 0);
             choice(g, Mix.tr("Видео за раз", "Videos at a time", "Відео за раз"), counts(0, 1, 2, 3, 5, 7, 10, 15, 20), Plus.VIDEOS);
             choice(g, Mix.tr("Shorts за раз", "Shorts at a time", "Shorts за раз"), counts(0, 3, 5, 10, 15, 20, 30, 50), Plus.SHORTS);
@@ -226,7 +224,7 @@ public final class PlusUi {
                     : last == 0 ? Mix.tr("Ещё ни разу не запускалось", "Has not run yet", "Ще жодного разу не запускалося")
                     : Mix.tr("Последний раз: ", "Last time: ", "Останній раз: ") + android.text.format.DateUtils.getRelativeTimeSpanString(last),
                     null, click(() -> {
-                        if (Plus.askStorage()) Auto.wanted = true; else Auto.run(true);
+                        Auto.run(true);
                     }), g, 0, 4);
             Mix.Line(Mix.tr("Открыть загрузки", "Open downloads", "Відкрити завантаження"), null, null, click(() -> nav.go(Page$Downloads.INSTANCE)), g, 0, 6);
         }), c, 0);

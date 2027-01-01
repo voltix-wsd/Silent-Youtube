@@ -766,6 +766,10 @@
     .line 284
     iget-object v6, v6, Lsilent/youtube/Video;->file:Ljava/lang/String;
 
+    invoke-static {v6}, Lsilent/youtube/plus/Keep;->now(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
     .line 285
     .line 286
     invoke-static {v6}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;

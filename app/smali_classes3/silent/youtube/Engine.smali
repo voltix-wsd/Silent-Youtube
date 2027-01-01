@@ -550,6 +550,18 @@
 .method public static pick(ILjava/util/List;)I
     .locals 5
 
+    const/16 v0, 0x439
+
+    if-ne p0, v0, :plus_own
+
+    invoke-static {p1}, Lsilent/youtube/plus/Hq;->index(Ljava/util/List;)I
+
+    move-result v0
+
+    return v0
+
+    :plus_own
+
     .line 1
     new-instance v0, Ljava/util/ArrayList;
 
@@ -1743,7 +1755,7 @@
 
     .line 36
     :goto_1
-    invoke-static {v0}, Lsilent/youtube/Engine;->lines(Ljava/lang/String;)I
+    invoke-static {v0}, Lsilent/youtube/plus/Hq;->lines(Ljava/lang/String;)I
 
     .line 37
     .line 38

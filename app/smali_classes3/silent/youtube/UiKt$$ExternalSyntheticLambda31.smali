@@ -2572,6 +2572,8 @@
     .line 1259
     invoke-static {v5, v6, v7, v2, v13}, Lsilent/youtube/UiKt;->MenuLine(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Lsilent/youtube/Sky$$ExternalSyntheticLambda1;Landroidx/compose/runtime/Composer;I)V
 
+    invoke-static {v2, v11, v1}, Lsilent/youtube/plus/Gallery;->entry(Landroidx/compose/runtime/Composer;Lsilent/youtube/Nav;Lsilent/youtube/Video;)V
+
     .line 1260
     .line 1261
     .line 1262

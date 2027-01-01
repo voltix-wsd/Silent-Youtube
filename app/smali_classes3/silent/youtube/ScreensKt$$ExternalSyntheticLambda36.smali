@@ -181,7 +181,7 @@
     .line 58
     .line 59
     .line 60
-    new-instance v3, Lsilent/youtube/UiKt$$ExternalSyntheticLambda13;
+
 
     .line 61
     .line 62
@@ -193,7 +193,9 @@
 
     .line 65
     .line 66
-    invoke-direct {v3, v2, v0, v5, v4}, Lsilent/youtube/UiKt$$ExternalSyntheticLambda13;-><init>(Ljava/lang/Object;Ljava/lang/Object;Lsilent/youtube/Nav;I)V
+    invoke-static {v2, v0, v5}, Lsilent/youtube/plus/Gallery;->action(Lorg/schabi/newpipe/extractor/stream/StreamInfo;Lsilent/youtube/Choice;Lsilent/youtube/Nav;)Lkotlin/jvm/functions/Function0;
+
+    move-result-object v3
 
     .line 67
     .line 68

@@ -506,7 +506,7 @@
 
     .line 156
     .line 157
-    const-string v2, "9.0"
+    const-string v2, "1.0"
 
     .line 158
     .line 159
