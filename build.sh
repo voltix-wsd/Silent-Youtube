@@ -36,7 +36,7 @@ done < tools/deps.txt
 javac -nowarn -Xlint:-options -cp "$J/*" -d $W/tools tools/Stub.java tools/Refs.java
 
 echo '2/6 base'
-BASE=${1:-apk/SilentYoutube_1.1V2.apk}
+BASE=${1:-apk/SilentYoutube_1.1V3.apk}
 unzip -oq "$BASE" classes.dex classes2.dex classes3.dex -d $W/dex
 
 echo '3/6 app/smali_classes3 -> classes3.dex'
@@ -57,7 +57,7 @@ echo '5/6 every class, field and method that is used must exist'
 java -cp "$W/tools:$J/*" Refs $W/classes4.dex $W/classes3.dex $W/dex/classes.dex $W/dex/classes2.dex
 
 echo '6/6 the APK'
-python3 tools/pack.py "$BASE" $W/classes3.dex $W/classes4.dex plus/assets $W/app.apk
+python3 tools/pack.py "$BASE" $W/classes3.dex $W/classes4.dex plus/assets updates.json $W/app.apk
 if [ -z "${KEYSTORE:-}" ]; then
     KEYSTORE=$O/my.jks; KEY_PASS=silent-youtube-debug; KEY_ALIAS=debug
     [ -f $KEYSTORE ] || keytool -genkeypair -keystore $KEYSTORE -storepass $KEY_PASS -keypass $KEY_PASS -alias $KEY_ALIAS -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Silent Youtube (own build)'

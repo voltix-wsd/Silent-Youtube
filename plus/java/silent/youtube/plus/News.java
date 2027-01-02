@@ -12,7 +12,9 @@ import android.util.Log;
 import androidx.compose.runtime.ParcelableSnapshotMutableState;
 import androidx.compose.runtime.Updater;
 import androidx.core.content.FileProvider;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,7 +29,7 @@ import silent.youtube.Prefs;
 /** Versions of the app and of the beta module: the list lies on GitHub next to them. */
 final class News {
     /** This version: the number for comparing, and what people call it. */
-    static final String NOW = "1.1.2", TITLE = "1.1V2";
+    static final String NOW = "1.1.3", TITLE = "1.1V3";
     private static final String TAG = "SilentPlus", KEPT = "plus_news", SEEN = "plus_news_at", TOLD = "plus_news_told";
     static final long HOUR = 3600_000L;
     static String from = "https://raw.githubusercontent.com/voltix-wsd/Silent-Youtube/main/";
@@ -37,16 +39,21 @@ final class News {
         /** What people call it; version 1.1 does not know this and shows the number. */
         String title;
         long size;
+        /** What kind of update it is, as people read it: "Minor update", "Bugfix", "Big update", "Beta release". */
+        List<String> tags;
         /** What is new and what to know before going back to it, in every language. */
         JSONObject notes, warn;
+        /** So many first lines of the notes are only for versions of the app that do not know the title. */
+        int skip;
     }
 
     static final class Module {
         int number, host;
         /** What people call it: S1V1. */
         String name;
-        String file, sha;
+        String file, sha, date;
         long size;
+        List<String> tags;
         JSONObject notes;
     }
 
@@ -72,7 +79,11 @@ final class News {
 
     // main thread only
     static List<Version> all = Collections.emptyList();
+    /** What the app itself knows about the versions up to this one; nothing to download here. */
+    private static List<Version> told = Collections.emptyList();
     static Module module;
+    /** The modules before this one: only to read about, the newest is the one to download. */
+    static List<Module> modules = Collections.emptyList();
     static String server = "";
     static boolean looking;
     static String trouble = "";
@@ -96,6 +107,14 @@ final class News {
     /** At the start: the list of the last time, and files which are not needed any more. */
     static void begin(Context c) {
         seen();
+        try (InputStream in = c.getAssets().open("plus/news.json")) {
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            byte[] b = new byte[8192];
+            for (int n; (n = in.read(b)) > 0; ) o.write(b, 0, n);
+            told = versions(new JSONObject(o.toString("UTF-8")).getJSONArray("versions"), false);
+        } catch (Exception e) {
+            Log.w(TAG, "news of this version", e);
+        }
         try {
             String s = Prefs.p.getString(KEPT, null);
             if (s != null) take(s);
@@ -178,44 +197,79 @@ final class News {
         return s;
     }
 
-    private static void take(String text) throws Exception {
-        JSONObject o = new JSONObject(text);
+    /** Short words for the plates next to a version; the list may bring new ones. */
+    private static List<String> tags(JSONObject o) {
+        List<String> out = new ArrayList<>();
+        JSONArray a = o.optJSONArray("tags");
+        if (a != null) for (int i = 0; i < a.length() && out.size() < 3; i++) if (a.optString(i).matches("[A-Za-z0-9 .-]{1,20}")) out.add(a.optString(i));
+        return out;
+    }
+
+    /** Newest first; without files it is only something to read. */
+    private static List<Version> versions(JSONArray a, boolean files) throws Exception {
         List<Version> list = new ArrayList<>();
-        JSONArray a = o.getJSONArray("versions");
         for (int i = 0; i < a.length(); i++) {
             JSONObject v = a.getJSONObject(i);
             Version x = new Version();
             x.name = v.getString("name");
-            x.file = path(v.getString("file"));
-            x.sha = v.getString("sha256");
-            x.size = v.getLong("size");
+            if (files) {
+                x.file = path(v.getString("file"));
+                x.sha = v.getString("sha256");
+                x.size = v.getLong("size");
+            }
             x.date = v.optString("date");
+            x.tags = tags(v);
             x.notes = v.optJSONObject("notes");
             x.warn = v.optJSONObject("warn");
+            x.skip = v.optInt("skip");
             if (!x.name.matches("[0-9]{1,4}(\\.[0-9]{1,4}){1,3}")) throw new Exception("name " + x.name);
             x.title = v.optString("title");
             if (!x.title.matches("[A-Za-z0-9 ._-]{1,20}")) x.title = x.name;
             list.add(x);
         }
         Collections.sort(list, (x, y) -> order(y.name, x.name));
+        return list;
+    }
+
+    private static Module module(JSONObject b) throws Exception {
+        Module m = new Module();
+        m.number = b.getInt("number");
+        m.name = b.optString("name");
+        if (!m.name.matches("[A-Za-z0-9 ._-]{1,20}")) m.name = String.valueOf(m.number);
+        m.date = b.optString("date");
+        m.tags = tags(b);
+        m.notes = b.optJSONObject("notes");
+        return m;
+    }
+
+    private static void take(String text) throws Exception {
+        JSONObject o = new JSONObject(text);
+        List<Version> list = versions(o.getJSONArray("versions"), true);
+        // a list of the time before there were kinds: the app knows more about those versions
+        for (Version x : list) for (Version t : told) if (x.tags.isEmpty() && t.name.equals(x.name)) {
+            x.tags = t.tags;
+            x.notes = t.notes;
+            x.skip = t.skip;
+        }
         Module m = null;
         JSONObject b = o.optJSONObject("module");
         if (b != null) {
-            m = new Module();
-            m.number = b.getInt("number");
-            m.name = b.optString("name");
-            if (!m.name.matches("[A-Za-z0-9 ._-]{1,20}")) m.name = String.valueOf(m.number);
+            m = module(b);
             m.host = b.getInt("host");
             m.file = path(b.getString("file"));
             m.sha = b.getString("sha256");
             m.size = b.getLong("size");
-            m.notes = b.optJSONObject("notes");
         }
+        List<Module> before = new ArrayList<>();
+        JSONArray old = o.optJSONArray("modules");
+        if (old != null) for (int i = 0; i < old.length(); i++) before.add(module(old.getJSONObject(i)));
+        Collections.sort(before, (x, y) -> Integer.compare(y.number, x.number));
         String s = o.optString("server");
         // what is being downloaded is the same thing in the new list
         if (getting != null) for (Version x : list) if (x.name.equals(getting.name) && x.sha.equalsIgnoreCase(getting.sha)) getting = x;
         all = list;
         module = m;
+        modules = before;
         server = s;
     }
 
@@ -232,6 +286,28 @@ final class News {
     static Version fresh() {
         Version v = all.isEmpty() ? null : all.get(0);
         return v != null && order(v.name, NOW) > 0 ? v : null;
+    }
+
+    /** All there is to read about; without a list only what the app itself knows. */
+    static List<Version> known() { return all.isEmpty() ? told : all; }
+
+    static Version version(String name) {
+        for (Version v : all) if (v.name.equals(name)) return v;
+        // not in the list yet, or the list has never come
+        for (Version v : told) if (v.name.equals(name)) return v;
+        return null;
+    }
+
+    /** What is new in a version. */
+    static List<String> words(Version v) {
+        List<String> out = words(v.notes);
+        return out.subList(Math.max(0, Math.min(v.skip, out.size())), out.size());
+    }
+
+    static Module module(int number) {
+        if (module != null && module.number == number) return module;
+        for (Module m : modules) if (m.number == number) return m;
+        return null;
     }
 
     // ---- download and installation ----

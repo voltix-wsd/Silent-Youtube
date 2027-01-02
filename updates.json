@@ -2,12 +2,51 @@
   "server": "https://silent-youtube-beta.vercel.app/api/beta",
   "versions": [
     {
+      "name": "1.1.3",
+      "title": "1.1V3",
+      "file": "apk/SilentYoutube_1.1V3.apk",
+      "sha256": "420065ed96f311ca819d2b3db7e5d458946597602500d9b6c403417f8a297be0",
+      "size": 18381785,
+      "date": "02.01.2027",
+      "tags": [
+        "Minor update"
+      ],
+      "skip": 1,
+      "notes": {
+        "ru": [
+          "Это 1.1V3, совсем маленькое обновление",
+          "В «Обновлениях» видно, что нового в твоей версии и в прошлых",
+          "Возле версии написано, какое это обновление: Minor update, Bugfix или Big update",
+          "Если бета-функции вышли для всех, рядом стоит Beta release",
+          "С обновлениями беты то же самое"
+        ],
+        "en": [
+          "This is 1.1V3, a very small update",
+          "\"Updates\" shows what is new in your version and in the ones before",
+          "Next to a version you see what kind of update it is: Minor update, Bugfix or Big update",
+          "When beta functions come out for everyone, it says Beta release",
+          "The same for updates of the beta"
+        ],
+        "uk": [
+          "Це 1.1V3, зовсім маленьке оновлення",
+          "В «Оновленнях» видно, що нового у твоїй версії та в попередніх",
+          "Біля версії написано, яке це оновлення: Minor update, Bugfix або Big update",
+          "Якщо бета-функції вийшли для всіх, поруч стоїть Beta release",
+          "З оновленнями бети те саме"
+        ]
+      }
+    },
+    {
       "name": "1.1.2",
       "title": "1.1V2",
       "file": "apk/SilentYoutube_1.1V2.apk",
       "sha256": "594bb0dd56b2089d7fe478a8f36228380a03541b66abc7fa8fa67ad63157d26e",
       "size": 18373526,
       "date": "02.01.2027",
+      "tags": [
+        "Minor update"
+      ],
+      "skip": 1,
       "notes": {
         "ru": [
           "Это 1.1V2, микрообновление",
@@ -32,6 +71,9 @@
       "sha256": "f7a21a3757af06852f38ea3a9ec27715c8913c0bac5c4654bf5040f05d3f9c82",
       "size": 18365334,
       "date": "02.01.2027",
+      "tags": [
+        "Big update"
+      ],
       "notes": {
         "ru": [
           "Меню «Обновления»: новая версия скачивается и ставится прямо из приложения",
@@ -56,15 +98,36 @@
       "sha256": "c8a86112cae227c31b1cfa1d516da6c48f8e2ec5352d9a4c3a651e18706abbd3",
       "size": 18332566,
       "date": "01.01.2027",
+      "tags": [
+        "Big update"
+      ],
       "notes": {
         "ru": [
-          "Первый релиз"
+          "Первый релиз",
+          "Полоска просмотра: комета, огонь, молния и искры",
+          "«Ещё видео» свайпом вверх на весь экран",
+          "Комментарии по временным меткам под видео и Shorts",
+          "Автоскачивание с калибровкой под твой вкус",
+          "Скачанное спрятано от других приложений, но видео или звук можно сохранить в галерею",
+          "1080p Premium, подсветка вокруг видео и вибрация"
         ],
         "en": [
-          "The first release"
+          "The first release",
+          "Progress bar: comet, fire, lightning and sparks",
+          "\"More videos\" by swiping up in full screen",
+          "Comments by timestamps under videos and Shorts",
+          "Automatic downloads that learn your taste",
+          "Downloads are hidden from other apps, and a video or its sound can be saved to the gallery",
+          "1080p Premium, light around the video and vibration"
         ],
         "uk": [
-          "Перший реліз"
+          "Перший реліз",
+          "Смужка перегляду: комета, вогонь, блискавка та іскри",
+          "«Ще відео» свайпом угору на весь екран",
+          "Коментарі за часовими мітками під відео та Shorts",
+          "Автозавантаження з калібруванням під твій смак",
+          "Завантажене приховане від інших застосунків, але відео чи звук можна зберегти в галерею",
+          "1080p Premium, підсвітка навколо відео та вібрація"
         ]
       },
       "warn": {
@@ -87,6 +150,10 @@
     "file": "beta/S1V1.bin",
     "sha256": "2e4bc3d45b46f4bfda196564878997b2866110cddc1207410245930b03454890",
     "size": 15192,
+    "date": "02.01.2027",
+    "tags": [
+      "Big update"
+    ],
     "notes": {
       "ru": [
         "Яркость и громкость свайпом по краям видео",
@@ -104,5 +171,6 @@
         "Хом'як, який біжить, поки відео завантажується"
       ]
     }
-  }
+  },
+  "modules": []
 }

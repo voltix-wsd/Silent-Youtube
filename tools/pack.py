@@ -1,8 +1,9 @@
-"""pack.py base.apk classes3.dex classes4.dex assets_folder out.apk
-Copies every entry of the base as it is, puts in the new classes3.dex, classes4.dex and assets and renumbers the start-up profile."""
-import copy,os,struct,sys,zipfile,zlib
+"""pack.py base.apk classes3.dex classes4.dex assets_folder updates.json out.apk
+Copies every entry of the base as it is, puts in the new classes3.dex, classes4.dex and assets and renumbers the start-up profile.
+What is new in every version also goes into the app: without internet it can still be read."""
+import copy,json,os,struct,sys,zipfile,zlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import manifest
-VERSION='1.1V2'
+VERSION='1.1V3'
 u16=lambda b,o:struct.unpack_from('<H',b,o)[0]; u32=lambda b,o:struct.unpack_from('<I',b,o)[0]
 
 class Dex:
@@ -83,7 +84,12 @@ def profm(raw,old,new):
         out+=struct.pack('<HH',idx,kl)+key+struct.pack('<IH',nt,len(cl))+pack(cl)
     assert o==len(b) and hit==1; c=zlib.compress(out,9); return raw[:10]+struct.pack('<II',len(out),len(c))+c
 
-def main(src,c3,c4,assets,out):
+def news(path):
+    # without the checksums: the one of this version is known only after the APK is ready
+    u=json.load(open(path,encoding='utf-8')); keep=('name','title','date','tags','skip','notes')
+    return json.dumps({'versions':[{k:v[k] for k in keep if k in v} for v in u['versions']]},ensure_ascii=False,separators=(',',':')).encode()
+
+def main(src,c3,c4,assets,updates,out):
     raw=open(src,'rb').read(); z=zipfile.ZipFile(src); new=open(c3,'rb').read(); four=open(c4,'rb').read()
     a,b=Dex(z.read('classes3.dex')),Dex(new); P='assets/dexopt/baseline.prof'
     # renumbering to itself must change nothing
@@ -95,7 +101,7 @@ def main(src,c3,c4,assets,out):
     m=manifest.serve(m,'silent.youtube.plus.Often','us.shandian.giga.service.DownloadManagerService','new_videos_of_subscriptions')
     rep['AndroidManifest.xml']=manifest.listen(m,'silent.youtube.plus.Often$Wake','androidx.work.impl.background.systemalarm.RescheduleReceiver',
         ['android.intent.action.BOOT_COMPLETED','android.intent.action.MY_PACKAGE_REPLACED'])
-    own={os.path.relpath(os.path.join(d,f),assets).replace(os.sep,'/'):os.path.join(d,f) for d,_,fs in os.walk(assets) for f in fs if f[0]!='.'}; own={'assets/'+k:v for k,v in sorted(own.items())}
+    own={os.path.relpath(os.path.join(d,f),assets).replace(os.sep,'/'):os.path.join(d,f) for d,_,fs in os.walk(assets) for f in fs if f[0]!='.'}; own={'assets/'+k:open(v,'rb').read() for k,v in sorted(own.items())}; own['assets/plus/news.json']=news(updates)
     o=bytearray(); cd=bytearray(); n=0
     def put(e,name,d,crc,us):
         nonlocal n; fl=e.flag_bits&~8; y,mo,dd,h,mi,s=e.date_time; dt=(y-1980)<<9|mo<<5|dd; tm=h<<11|mi<<5|s//2; off=len(o); nl=len(name)
@@ -112,7 +118,7 @@ def main(src,c3,c4,assets,out):
         else: s=h+30+nl+xl; put(e,name,raw[s:s+e.compress_size],e.CRC,e.file_size)
         if e.filename=='classes3.dex':
             put(e,b'classes4.dex',squeeze(e,four),zlib.crc32(four),len(four))
-            # our assets are packed already, so they are stored as they are
-            for name,path in own.items(): d=open(path,'rb').read(); f=copy.copy(e); f.compress_type=0; put(f,name.encode(),d,zlib.crc32(d),len(d))
+            # our assets are packed already or small, so they are stored as they are
+            for name,d in own.items(): f=copy.copy(e); f.compress_type=0; put(f,name.encode(),d,zlib.crc32(d),len(d))
     s=len(o); o+=cd; o+=struct.pack('<IHHHHIIH',0x06054b50,0,0,n,n,len(cd),s,0); open(out,'wb').write(o); print(out,n,'entries')
-main(*sys.argv[1:6])
+main(*sys.argv[1:7])

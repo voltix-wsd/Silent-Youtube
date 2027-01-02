@@ -21,6 +21,7 @@ import androidx.compose.runtime.GapComposer;
 import androidx.compose.runtime.ParcelableSnapshotMutableState;
 import androidx.compose.runtime.Updater;
 import androidx.compose.runtime.internal.ComposableLambdaImpl;
+import androidx.compose.runtime.internal.Expect_jvmKt;
 import androidx.compose.ui.Alignment$Companion;
 import androidx.compose.ui.Modifier;
 import androidx.compose.ui.Modifier$Companion;
@@ -28,10 +29,12 @@ import androidx.compose.ui.draw.ClipKt;
 import androidx.compose.ui.focus.FocusOwnerImpl;
 import androidx.compose.ui.platform.CompositionLocalsKt;
 import androidx.compose.ui.text.TextStyle;
+import java.util.Collections;
 import java.util.List;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function3;
+import kotlin.jvm.functions.Function4;
 import kotlin.text.CharsKt;
 import silent.youtube.LookKt;
 import silent.youtube.Mix;
@@ -169,6 +172,57 @@ public final class NewsUi {
         return s == null ? "" : s.toString();
     }
 
+    /** A name and next to it the plates that say what kind of update it is. */
+    private static void head(GapComposer c, String s, Modifier m, long colour, TextStyle style, List<String> tags) {
+        PlusUi.node(c, Flow.INSTANCE, m, d -> {
+            text(d, s, Modifier$Companion.$$INSTANCE, colour, style);
+            d.startReplaceGroup(tags.isEmpty() ? 0x5a190016 : 0x5a190017);
+            // the plates stay together: if they do not fit next to the name, all of them go under it
+            if (!tags.isEmpty()) PlusUi.node(d, Flow.INSTANCE, Modifier$Companion.$$INSTANCE, e -> {
+                Palette p = LookKt.getPal(e);
+                for (int i = 0; i < tags.size(); i++) {
+                    String t = tags.get(i);
+                    boolean beta = t.equals("Beta release");
+                    e.startMovableGroup(0x5a190015, i);
+                    text(e, t, OffsetKt.padding_0_VpY3zN4(ImageKt.background_0_bw27NRU$default(beta ? p.accent : p.chipStrong, ClipKt.clip(Modifier$Companion.$$INSTANCE, RoundedCornerShapeKt.RoundedCornerShape_0_0680j_4(6f))), 7f, 3f),
+                            beta ? p.onAccent : p.text, Type.tiny);
+                    e.end(false);
+                }
+            });
+            d.end(false);
+        });
+    }
+
+    private static String whatsNew() { return Mix.tr("Что нового", "What is new", "Що нового"); }
+
+    /** A version that was before: a tap tells what was new in it. */
+    private static void past(GapComposer c, String name, List<String> tags, String about, Runnable open) {
+        Modifier wide = ImageKt.clickable_0_oSLSa3U$default(SizeKt.fillMaxWidth(Modifier$Companion.$$INSTANCE, 1f), false, null, PlusUi.click(open), 0xf);
+        PlusUi.column(c, OffsetKt.padding_0_VpY3zN4(wide, 18f, 14f), d -> {
+            Palette p = LookKt.getPal(d);
+            head(d, name, Modifier$Companion.$$INSTANCE, p.text, Type.body, tags);
+            text(d, about, OffsetKt.padding_0_qDBjuR0(Modifier$Companion.$$INSTANCE, 0f, 2f, 0f, 0f), p.text2, Type.meta);
+        });
+    }
+
+    private static String dots(String... parts) {
+        StringBuilder b = new StringBuilder();
+        for (String s : parts) if (!s.isEmpty()) b.append(b.length() > 0 ? " · " : "").append(s);
+        return b.toString();
+    }
+
+    interface Inside { void draw(GapComposer c, Function1 close); }
+
+    /** The app's own bottom sheet; "close" takes what to do after it has gone. */
+    private static void sheet(GapComposer c, int key, ParcelableSnapshotMutableState ask, Inside inside) {
+        UiKt.Sheet(PlusUi.click(() -> ask.setValue("")), null, Expect_jvmKt.rememberComposableLambda(key, new Function4() {
+            @Override public Object invoke(Object column, Object close, Object composer, Object flags) {
+                PlusUi.column((GapComposer) composer, OffsetKt.padding_0_qDBjuR0(SizeKt.fillMaxWidth(Modifier$Companion.$$INSTANCE, 1f), 2f, 0f, 2f, 6f), d -> inside.draw(d, (Function1) close));
+                return Unit.INSTANCE;
+            }
+        }, c), c, 0x180, 2);
+    }
+
     // ---- "Updates" ----
 
     private static void body(Nav nav, GapComposer c) {
@@ -183,45 +237,59 @@ public final class NewsUi {
         Mix.Group(Mix.tr("Сейчас", "Now", "Зараз"), PlusUi.part(c, 0x5a190020, g -> block(g, d -> {
             News.seen();
             Palette p = LookKt.getPal(d);
-            News.Version v = News.fresh();
-            text(d, "Silent Youtube " + News.TITLE, side(4f, 2f), p.text, Type.title);
+            News.Version v = News.fresh(), mine = News.version(News.NOW);
+            List<String> news = mine == null ? Collections.emptyList() : News.words(mine);
+            head(d, "Silent Youtube " + News.TITLE, side(4f, 2f), p.text, Type.title, mine == null ? Collections.emptyList() : mine.tags);
             say(d, News.looking ? Mix.tr("Проверяю…", "Checking…", "Перевіряю…")
                     : v != null ? Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.title
                     : News.all.isEmpty() ? Mix.tr("Список версий ещё не загружен", "The list of versions is not loaded yet", "Список версій ще не завантажено")
                     : Mix.tr("У тебя последняя версия", "You have the latest version", "У тебе остання версія"));
             bad(d, 0x5a190021, News.trouble);
-            quiet(d, Mix.tr("Проверить", "Check", "Перевірити"), side(8f, 2f), () -> News.look(0));
+            // a new version is more important: then the old news wait behind a button
+            boolean here = !news.isEmpty() && v == null;
+            d.startReplaceGroup(here ? 0x5a190027 : 0x5a190028);
+            if (here) {
+                text(d, whatsNew(), side(8f, 2f), p.text, Type.card);
+                list(d, 0x5a190029, news);
+            }
+            d.end(false);
+            PlusUi.row(d, side(8f, 2f), r -> {
+                Modifier gap = OffsetKt.padding_0_qDBjuR0(Modifier$Companion.$$INSTANCE, 0f, 0f, 8f, 0f);
+                quiet(r, Mix.tr("Проверить", "Check", "Перевірити"), gap, () -> News.look(0));
+                boolean there = !news.isEmpty() && v != null;
+                r.startReplaceGroup(there ? 0x5a19002a : 0x5a19002b);
+                if (there) quiet(r, whatsNew(), gap, () -> ask.setValue(News.NOW));
+                r.end(false);
+            });
         })), c, 0);
 
         News.seen();
         News.Version fresh = News.fresh();
         c.startReplaceGroup(fresh != null ? 0x5a190023 : 0x5a190024);
-        if (fresh != null) Mix.Group(Mix.tr("Новая версия ", "New version ", "Нова версія ") + fresh.title, PlusUi.part(c, 0x5a190025, g -> block(g, d -> {
+        if (fresh != null) Mix.Group(Mix.tr("Новая версия", "New version", "Нова версія"), PlusUi.part(c, 0x5a190025, g -> block(g, d -> {
             News.seen();
             News.Version v = News.fresh();
             if (v == null) return;
-            list(d, 0x5a190026, News.words(v.notes));
+            head(d, "Silent Youtube " + v.title, side(4f, 2f), LookKt.getPal(d).text, Type.title, v.tags);
+            list(d, 0x5a190026, News.words(v));
             say(d, v.date.isEmpty() ? size(v.size) : size(v.size) + " · " + v.date);
             get(d, v);
         })), c, 0);
         c.end(false);
 
         boolean others = false;
-        for (News.Version v : News.all) others |= v != fresh && !v.name.equals(News.NOW);
+        for (News.Version v : News.known()) others |= v != fresh && !v.name.equals(News.NOW);
         c.startReplaceGroup(others ? 0x5a190030 : 0x5a190031);
         if (others) Mix.Group(Mix.tr("Другие версии", "Other versions", "Інші версії"), PlusUi.part(c, 0x5a190032, g -> {
             News.seen();
             News.Version last = News.fresh();
             int i = 0;
-            for (News.Version v : News.all) {
+            for (News.Version v : News.known()) {
                 if (v == last || v.name.equals(News.NOW)) continue;
                 boolean mine = News.getting == v;
                 g.startMovableGroup(0x5a190033, i++);
-                Mix.Line(v.title, mine && News.running ? part(v) : mine && News.ready ? Mix.tr("Скачана, нажми, чтобы установить", "Downloaded, tap to install", "Завантажено, натисни, щоб установити")
-                        : v.date.isEmpty() ? size(v.size) : size(v.size) + " · " + v.date, null, PlusUi.click(() -> {
-                    if (News.getting == v && News.ready) News.install();
-                    else if (!News.running) ask.setValue(v.name);
-                }), g, 0, 4);
+                past(g, v.title, v.tags, mine && News.running ? part(v) : mine && News.ready ? Mix.tr("Скачана, можно установить", "Downloaded, ready to install", "Завантажено, можна встановити")
+                        : dots(News.words(v).isEmpty() ? "" : whatsNew(), v.file != null ? size(v.size) : "", v.date), () -> ask.setValue(v.name));
                 g.startReplaceGroup(mine && News.running ? 0x5a190034 : 0x5a190035);
                 if (mine && News.running) progress(g, share(v));
                 g.end(false);
@@ -245,18 +313,51 @@ public final class NewsUi {
                     ask.setValue("");
                     Beta.leave();
                 }), c, 0);
-        else if (!what.isEmpty()) {
-            News.Version v = null;
-            for (News.Version x : News.all) if (x.name.equals(what)) v = x;
-            News.Version one = v;
-            UiKt.Ask(Mix.tr("Поставить версию ", "Install version ", "Установити версію ") + (one == null ? what : one.title) + "?", Mix.tr("Видео, подписки и настройки останутся.", "Your videos, subscriptions and settings stay.", "Відео, підписки й налаштування залишаться.")
-                            + (one == null || one.warn == null ? "" : " " + android.text.TextUtils.join(" ", News.words(one.warn))),
-                    Mix.tr("Скачать", "Download", "Завантажити"), PlusUi.click(() -> ask.setValue("")), PlusUi.click(() -> {
-                        ask.setValue("");
-                        if (one != null) News.get(one);
-                    }), c, 0);
+        else if (what.startsWith(BETA)) {
+            News.Module m = News.module(Integer.parseInt(what.substring(BETA.length())));
+            c.startReplaceGroup(m != null ? 0x5a190053 : 0x5a190054);
+            if (m != null) sheet(c, 0x5a190055, ask, (d, close) -> story(d, Mix.tr("Бета ", "Beta ", "Бета ") + m.name, m.tags, m.date, News.words(m.notes)));
+            c.end(false);
+        } else if (!what.isEmpty()) {
+            News.Version v = News.version(what);
+            c.startReplaceGroup(v != null ? 0x5a190056 : 0x5a190057);
+            if (v != null) sheet(c, 0x5a190058, ask, (d, close) -> {
+                News.seen();
+                boolean can = v.file != null && !v.name.equals(News.NOW);
+                story(d, "Silent Youtube " + v.title, v.tags, dots(v.file != null ? size(v.size) : "", v.date), News.words(v));
+                d.startReplaceGroup(can ? 0x5a190059 : 0x5a19005a);
+                if (can) {
+                    String warn = android.text.TextUtils.join(" ", News.words(v.warn));
+                    say(d, Mix.tr("Видео, подписки и настройки останутся.", "Your videos, subscriptions and settings stay.", "Відео, підписки й налаштування залишаться.") + (warn.isEmpty() ? "" : " " + warn));
+                    boolean mine = News.getting == v, ready = mine && News.ready;
+                    d.startReplaceGroup(News.running ? 0x5a19005b : 0x5a19005c);
+                    if (!News.running) strong(d, ready ? Mix.tr("Установить", "Install", "Установити") : Mix.tr("Поставить эту версию", "Install this version", "Поставити цю версію"), side(10f, 4f),
+                            () -> close.invoke(PlusUi.click(() -> {
+                                // the sheet goes first: until then a new list may have come
+                                News.Version x = News.version(v.name);
+                                if (x == null || x.file == null) return;
+                                if (News.getting == x && News.ready) News.install(); else News.get(x);
+                            })));
+                    else say(d, mine ? part(v) : Mix.tr("Сначала докачается другая версия", "Another version is being downloaded first", "Спершу завантажиться інша версія"));
+                    d.end(false);
+                }
+                d.end(false);
+            });
+            c.end(false);
         }
         c.end(false);
+    }
+
+    /** Before the number of a module in "ask". */
+    private static final String BETA = "beta ";
+
+    private static void story(GapComposer c, String name, List<String> tags, String about, List<String> news) {
+        Palette p = LookKt.getPal(c);
+        head(c, name, side(2f, 2f), p.text, Type.head, tags);
+        c.startReplaceGroup(about.isEmpty() ? 0x5a19005d : 0x5a19005e);
+        if (!about.isEmpty()) say(c, about);
+        c.end(false);
+        list(c, 0x5a19005f, news);
     }
 
     private static float share(News.Version v) { return v.size <= 0 ? 0f : Math.min(1f, (float) News.got / v.size); }
@@ -338,18 +439,28 @@ public final class NewsUi {
             News.Module m = News.module;
             int have = Beta.number();
             boolean old = m != null && m.host > Beta.HOST, better = m != null && !old && m.number > have, again = m != null && !old && Beta.extra() == null && !Beta.loading;
-            text(c, Mix.tr("Ты бета-юзер", "You are a beta user", "Ти бета-юзер"), side(4f, 2f), LookKt.getPal(c).text, Type.title);
-            say(c, Beta.loading ? Mix.tr("Скачиваю бета-функции…", "Downloading the beta functions…", "Завантажую бета-функції…")
+            Palette p = LookKt.getPal(c);
+            News.Module mine = News.module(have), now = better || have == 0 ? m : mine;
+            text(c, Mix.tr("Ты бета-юзер", "You are a beta user", "Ти бета-юзер"), side(4f, 2f), p.text, Type.title);
+            head(c, Beta.loading ? Mix.tr("Скачиваю бета-функции…", "Downloading the beta functions…", "Завантажую бета-функції…")
                     : have == 0 ? m == null ? Mix.tr("Бета-функций пока нет", "There are no beta functions yet", "Бета-функцій поки немає")
                         : Mix.tr("Сейчас идёт бета ", "The current beta is ", "Зараз триває бета ") + m.name + ", " + size(m.size)
                     : better ? Mix.tr("Вышла новая бета ", "There is a new beta: ", "Вийшла нова бета ") + m.name + ", " + size(m.size)
-                    : Mix.tr("Установлена бета ", "The installed beta is ", "Установлено бету ") + Beta.name());
+                    : Mix.tr("Установлена бета ", "The installed beta is ", "Установлено бету ") + Beta.name(),
+                    side(3f, 3f), p.text2, Type.body, Beta.loading || now == null ? Collections.emptyList() : now.tags);
             boolean wait = old && Beta.moduleTrouble.isEmpty();
             c.startReplaceGroup(wait ? 0x5a190080 : 0x5a190081);
             if (wait) say(c, Mix.tr("Новому модулю нужна новая версия приложения: сначала обнови его", "The new module needs a newer version of the app: update it first", "Новому модулю потрібна нова версія застосунку: спершу онови його"));
             c.end(false);
             c.startReplaceGroup(better ? 0x5a190082 : 0x5a190083);
             if (better) list(c, 0x5a190084, News.words(m.notes));
+            c.end(false);
+            boolean told = !better && mine != null && mine.notes != null;
+            c.startReplaceGroup(told ? 0x5a19008f : 0x5a190086);
+            if (told) {
+                text(c, whatsNew(), side(8f, 2f), p.text, Type.card);
+                list(c, 0x5a190088, News.words(mine.notes));
+            }
             c.end(false);
             bad(c, 0x5a190085, Beta.moduleTrouble);
             bad(c, 0x5a190087, Beta.trouble);
@@ -366,6 +477,15 @@ public final class NewsUi {
             });
             c.end(false);
         });
+        // the betas before the one above
+        News.Module top = News.module;
+        int have = Beta.number(), above = top != null && (have == 0 || top.host <= Beta.HOST && top.number > have) ? top.number : have;
+        for (News.Module x : News.modules) {
+            if (x.number >= above) continue;
+            g.startMovableGroup(0x5a19009a, x.number);
+            past(g, Mix.tr("Бета ", "Beta ", "Бета ") + x.name, x.tags, dots(whatsNew(), x.date), () -> ask.setValue(BETA + x.number));
+            g.end(false);
+        }
         Mix.Line(beta(), Mix.tr("Включить, выключить и настроить", "Turn on, off and set up", "Увімкнути, вимкнути й налаштувати"), null, PlusUi.click(() -> nav.go(BetaPage.INSTANCE)), g, 0, 4);
         Mix.Line(Mix.tr("Выйти из беты", "Leave the beta", "Вийти з бети"), null, null, PlusUi.click(() -> ask.setValue("leave")), g, 0, 6);
     }
