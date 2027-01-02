@@ -526,6 +526,13 @@
     invoke-static {v3}, Lsilent/youtube/plus/MoreSheet;->at(Landroidx/compose/ui/input/pointer/PointerInputChange;)V
 
 
+    iget-object v4, v1, Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl$PointerEventHandlerCoroutine;->this$0:Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl;
+
+    iget-wide v4, v4, Landroidx/compose/ui/input/pointer/SuspendingPointerInputModifierNodeImpl;->boundsSize:J
+
+    invoke-static {v3, v4, v5}, Lsilent/youtube/plus/Side;->at(Landroidx/compose/ui/input/pointer/PointerInputChange;J)V
+
+
     .line 134
     .line 135
     iget-wide v4, v3, Landroidx/compose/ui/input/pointer/PointerInputChange;->uptimeMillis:J
@@ -1324,6 +1331,11 @@
     :goto_b
     if-le v6, v9, :cond_15
 
+    const/4 v6, 0x5
+
+    if-eq v2, v6, :cond_15
+
+
     .line 495
     .line 496
     const/4 v6, 0x0
@@ -1697,6 +1709,11 @@
     .line 669
     if-eq v2, v6, :cond_19
 
+    const/4 v6, 0x5
+
+    if-eq v2, v6, :cond_19
+
+
     .line 670
     .line 671
     move-wide/from16 v26, v7
@@ -1812,7 +1829,14 @@
 
     .line 726
     .line 727
-    const/4 v2, 0x1
+    iget-object v4, v0, Lsilent/youtube/WatchKt$Controls$4$1$1;->$isFull$delegate:Landroidx/compose/runtime/State;
+
+    move-wide/from16 v6, v26
+
+    invoke-static {v6, v7, v4}, Lsilent/youtube/plus/Side;->take(JLandroidx/compose/runtime/State;)I
+
+    move-result v2
+
 
     .line 728
     :cond_1a
@@ -1987,6 +2011,18 @@
     .line 805
     .line 806
     :cond_1e
+    const/4 v6, 0x5
+
+    if-ne v2, v6, :plus_side
+
+    move-wide/from16 v6, v26
+
+    invoke-static {v6, v7}, Lsilent/youtube/plus/Side;->drag(J)V
+
+    invoke-virtual {v5}, Landroidx/compose/ui/input/pointer/PointerInputChange;->consume()V
+
+    :plus_side
+
     const/16 v17, 0x0
 
     .line 807
@@ -2062,7 +2098,14 @@
 
     .line 836
     .line 837
+    const/4 v4, 0x5
+
+    if-ne v2, v4, :goto_18
+
+    invoke-static {}, Lsilent/youtube/plus/Side;->release()V
+
     goto/16 :goto_18
+
 
     .line 838
     .line 839

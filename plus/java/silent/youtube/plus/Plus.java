@@ -149,13 +149,15 @@ public final class Plus {
         Auto.watch(a.getApplicationContext());
         Comet.warm();
         Flame.load(a.getApplicationContext());
+        News.begin(a.getApplicationContext());
+        Beta.begin(a.getApplicationContext());
         Class<?> own = a.getClass();
         a.getApplication().registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity x, Bundle b) {}
             @Override public void onActivityStarted(Activity x) { if (x.getClass() == own) Glow.wake(); }
-            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Keep.look(); Keep.start(); } }
+            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Keep.look(); Keep.start(); News.look(6 * News.HOUR); Beta.wake(); } }
             @Override public void onActivityPaused(Activity x) {}
-            @Override public void onActivityStopped(Activity x) {}
+            @Override public void onActivityStopped(Activity x) { if (x.getClass() == own) Beta.rest(); }
             @Override public void onActivitySaveInstanceState(Activity x, Bundle b) {}
             @Override public void onActivityDestroyed(Activity x) {
                 if (home.get() != x) return;
@@ -174,6 +176,7 @@ public final class Plus {
         if (on) MoreSheet.drop();
         Calibrate.hide(on);
         Moving.hide(on);
+        Beta.small(on);
     }
 
     /** A link, a notification or a shortcut opens something under the added layers. */
@@ -191,7 +194,10 @@ public final class Plus {
     }
 
     /** The player left the full screen. */
-    public static void full(boolean on) { if (!on) MoreSheet.drop(); }
+    public static void full(boolean on) {
+        if (!on) MoreSheet.drop();
+        Beta.full(on);
+    }
 
     /** Videos of the home page that is already loaded; empty when it is not. Main thread. */
     static List<Video> home(Video except) {

@@ -2893,6 +2893,8 @@
     .line 1472
     invoke-static/range {v18 .. v24}, Lsilent/youtube/Mix;->Go(Landroidx/compose/ui/graphics/vector/ImageVector;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 
+    invoke-static {v0, v2}, Lsilent/youtube/plus/NewsUi;->you(Lsilent/youtube/Nav;Landroidx/compose/runtime/Composer;)V
+
     .line 1473
     .line 1474
     .line 1475

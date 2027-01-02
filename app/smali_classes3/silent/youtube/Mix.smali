@@ -28462,6 +28462,10 @@
     :goto_53
     invoke-virtual {v5}, Landroidx/compose/runtime/GapComposer;->endNode()V
 
+    move/from16 v0, p2
+
+    invoke-static {v3, v0, v5}, Lsilent/youtube/plus/Ring;->shorts(Lsilent/youtube/Clip;ZLandroidx/compose/runtime/Composer;)V
+
     .line 314
     invoke-virtual {v5}, Landroidx/compose/runtime/GapComposer;->endNode()V
 
@@ -38493,6 +38497,14 @@
     goto :goto_3
 
     :plus_none
+    iget-object v1, p0, Lsilent/youtube/Entry;->page:Lsilent/youtube/Page;
+
+    invoke-static {v1, p1, p2}, Lsilent/youtube/plus/NewsUi;->screen(Lsilent/youtube/Page;Lsilent/youtube/Nav;Landroidx/compose/runtime/Composer;)Z
+
+    move-result v1
+
+    if-nez v1, :goto_3
+
     const p0, -0x31fe21ec
 
     .line 493

@@ -2946,7 +2946,7 @@
 
     .line 1447
     .line 1448
-    invoke-static/range {v10 .. v19}, Landroidx/compose/material3/ProgressIndicatorKt;->CircularProgressIndicator-4lLiAd8(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
+    invoke-static/range {v10 .. v19}, Lsilent/youtube/plus/Ring;->button(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
 
     .line 1449
     .line 1450

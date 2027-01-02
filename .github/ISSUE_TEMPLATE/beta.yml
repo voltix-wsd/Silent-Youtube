@@ -1,0 +1,30 @@
+name: Хочу в бету
+description: Заявка на ключ бета-юзера. Application for a beta key.
+title: "Хочу в бету"
+labels: ["beta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Заявку видят все, поэтому не пиши сюда почту, телефон и другие личные данные.
+        Если заявку одобрят, ключ придёт ответом сюда, и приложение само его подхватит.
+
+        Everybody can see this application, so leave out your e-mail and other personal data. If it is approved, the key comes as an answer here and the app picks it up by itself.
+  - type: input
+    id: code
+    attributes:
+      label: Код из приложения
+      description: "Настройки → Обновления → Код телефона. Settings → Updates → Code of this phone."
+      placeholder: xxxx-xxxx-xxxx-xxxx
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Телефон и Android
+      placeholder: Pixel 8, Android 16
+  - type: textarea
+    id: why
+    attributes:
+      label: Почему хочешь в бету
+      description: Пара слов о том, что хочешь попробовать. A few words about what you would like to try.

@@ -1,0 +1,83 @@
+{
+  "server": "",
+  "versions": [
+    {
+      "name": "1.1",
+      "file": "apk/SilentYoutube_1.1.apk",
+      "sha256": "f7a21a3757af06852f38ea3a9ec27715c8913c0bac5c4654bf5040f05d3f9c82",
+      "size": 18365334,
+      "date": "02.01.2027",
+      "notes": {
+        "ru": [
+          "Меню «Обновления»: новая версия скачивается и ставится прямо из приложения",
+          "Можно вернуться на старую версию, видео и настройки останутся",
+          "Бета-программа: подай заявку, получи ключ и пробуй новые функции первым"
+        ],
+        "en": [
+          "The \"Updates\" menu: a new version is downloaded and installed right from the app",
+          "You can go back to an older version, your videos and settings stay",
+          "Beta programme: apply, get a key and try new functions first"
+        ],
+        "uk": [
+          "Меню «Оновлення»: нова версія завантажується й установлюється просто із застосунку",
+          "Можна повернутися на стару версію, відео й налаштування залишаться",
+          "Бета-програма: подай заявку, отримай ключ і пробуй нові функції першим"
+        ]
+      }
+    },
+    {
+      "name": "1.0",
+      "file": "apk/SilentYoutube_1.0.apk",
+      "sha256": "c8a86112cae227c31b1cfa1d516da6c48f8e2ec5352d9a4c3a651e18706abbd3",
+      "size": 18332566,
+      "date": "01.01.2027",
+      "notes": {
+        "ru": [
+          "Первый релиз"
+        ],
+        "en": [
+          "The first release"
+        ],
+        "uk": [
+          "Перший реліз"
+        ]
+      },
+      "warn": {
+        "ru": [
+          "В версии 1.0 нет меню обновлений: чтобы вернуться, скачай приложение с GitHub."
+        ],
+        "en": [
+          "Version 1.0 has no update menu: to come back, download the app from GitHub."
+        ],
+        "uk": [
+          "У версії 1.0 немає меню оновлень: щоб повернутися, завантаж застосунок із GitHub."
+        ]
+      }
+    }
+  ],
+  "module": {
+    "number": 1,
+    "name": "S1V1",
+    "host": 1,
+    "file": "beta/S1V1.bin",
+    "sha256": "2e4bc3d45b46f4bfda196564878997b2866110cddc1207410245930b03454890",
+    "size": 15192,
+    "notes": {
+      "ru": [
+        "Яркость и громкость свайпом по краям видео",
+        "Усилитель звука до 200 % и басы",
+        "Хомяк, который бежит, пока видео загружается"
+      ],
+      "en": [
+        "Brightness and volume by swiping along the edges of the video",
+        "Sound booster up to 200 % and bass",
+        "A hamster that runs while a video is loading"
+      ],
+      "uk": [
+        "Яскравість і гучність свайпом по краях відео",
+        "Підсилювач звуку до 200 % і баси",
+        "Хом'як, який біжить, поки відео завантажується"
+      ]
+    }
+  }
+}

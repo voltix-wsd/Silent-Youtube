@@ -125,6 +125,10 @@
     .line 18
     invoke-direct {v2, v3}, Lcom/google/android/exoplayer2/DefaultRenderersFactory;-><init>(Landroid/content/Context;)V
 
+    invoke-static {v2}, Lsilent/youtube/plus/Sound;->factory(Lcom/google/android/exoplayer2/RenderersFactory;)Lcom/google/android/exoplayer2/RenderersFactory;
+
+    move-result-object v2
+
     .line 19
     .line 20
     .line 21

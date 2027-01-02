@@ -1529,6 +1529,8 @@
     .line 689
     invoke-static/range {v12 .. v18}, Lsilent/youtube/Mix;->Line(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
 
+    invoke-static {v10, v1}, Lsilent/youtube/plus/NewsUi;->rows(Lsilent/youtube/Nav;Landroidx/compose/runtime/Composer;)V
+
     .line 690
     .line 691
     .line 692

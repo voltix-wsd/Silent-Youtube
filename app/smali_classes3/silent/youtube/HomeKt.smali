@@ -5109,6 +5109,8 @@
     .line 449
     move-object/from16 v8, v19
 
+    invoke-static {v8}, Lsilent/youtube/plus/NewsUi;->tag(Landroidx/compose/runtime/Composer;)V
+
     .line 450
     .line 451
     invoke-virtual {v8, v0}, Landroidx/compose/runtime/GapComposer;->end(Z)V

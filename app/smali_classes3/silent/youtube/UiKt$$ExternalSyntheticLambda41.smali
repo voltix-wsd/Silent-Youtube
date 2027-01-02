@@ -2183,15 +2183,15 @@
     .line 1070
     .line 1071
     .line 1072
-    const-string v0, "Release 1.0"
+    const-string v0, "Release 1.1"
 
     .line 1073
     .line 1074
-    const-string v2, "Release 1.0"
+    const-string v2, "Release 1.1"
 
     .line 1075
     .line 1076
-    const-string v3, "Release 1.0"
+    const-string v3, "Release 1.1"
 
     .line 1077
     .line 1078

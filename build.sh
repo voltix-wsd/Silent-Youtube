@@ -36,7 +36,7 @@ done < tools/deps.txt
 javac -nowarn -Xlint:-options -cp "$J/*" -d $W/tools tools/Stub.java tools/Refs.java
 
 echo '2/6 base'
-BASE=${1:-apk/SilentYoutube_1.0.apk}
+BASE=${1:-apk/SilentYoutube_1.1.apk}
 unzip -oq "$BASE" classes.dex classes2.dex classes3.dex -d $W/dex
 
 echo '3/6 plus/java -> classes4.dex'

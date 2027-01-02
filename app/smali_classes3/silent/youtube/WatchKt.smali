@@ -9382,7 +9382,7 @@
 
     const/16 v35, 0x1
 
-    invoke-static/range {v0 .. v9}, Landroidx/compose/material3/ProgressIndicatorKt;->CircularProgressIndicator-4lLiAd8(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
+    invoke-static/range {v0 .. v9}, Lsilent/youtube/plus/Ring;->player(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
 
     move-object v0, v8
 
@@ -12916,7 +12916,7 @@
 
     .line 443
     .line 444
-    invoke-static/range {v11 .. v20}, Landroidx/compose/material3/ProgressIndicatorKt;->CircularProgressIndicator-4lLiAd8(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
+    invoke-static/range {v11 .. v20}, Lsilent/youtube/plus/Ring;->chat(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
 
     .line 445
     .line 446
@@ -14468,7 +14468,7 @@
     move-object v11, v13
 
     .line 568
-    invoke-static/range {v3 .. v12}, Landroidx/compose/material3/ProgressIndicatorKt;->CircularProgressIndicator-4lLiAd8(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
+    invoke-static/range {v3 .. v12}, Lsilent/youtube/plus/Ring;->mini(Landroidx/compose/ui/Modifier;JFJIFLandroidx/compose/runtime/Composer;I)V
 
     .line 569
     .line 570

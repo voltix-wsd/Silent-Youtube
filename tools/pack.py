@@ -1,6 +1,8 @@
 """pack.py base.apk classes3.dex classes4.dex assets_folder out.apk
 Copies every entry of the base as it is, puts in the new classes3.dex, classes4.dex and assets and renumbers the start-up profile."""
 import copy,os,struct,sys,zipfile,zlib
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import manifest
+VERSION='1.1'
 u16=lambda b,o:struct.unpack_from('<H',b,o)[0]; u32=lambda b,o:struct.unpack_from('<I',b,o)[0]
 
 class Dex:
@@ -88,6 +90,8 @@ def main(src,c3,c4,assets,out):
     same=prof(z.read(P),a,a); assert zlib.decompress(same[17:])==zlib.decompress(z.read(P)[17:])
     same=profm(z.read(P+'m'),a,a); assert zlib.decompress(same[18:])==zlib.decompress(z.read(P+'m')[18:])
     rep={'classes3.dex':new,P:prof(z.read(P),a,b),P+'m':profm(z.read(P+'m'),a,b)}
+    # the version people see: the inner number never changes, so any version installs over any other
+    rep['AndroidManifest.xml']=manifest.permit(manifest.version(z.read('AndroidManifest.xml'),VERSION),'android.permission.REQUEST_INSTALL_PACKAGES')
     own={os.path.relpath(os.path.join(d,f),assets).replace(os.sep,'/'):os.path.join(d,f) for d,_,fs in os.walk(assets) for f in fs if f[0]!='.'}; own={'assets/'+k:v for k,v in sorted(own.items())}
     o=bytearray(); cd=bytearray(); n=0
     def put(e,name,d,crc,us):

@@ -422,7 +422,7 @@
     .line 192
     .line 193
     .line 194
-    const-string v3, "1.0"
+    const-string v3, "1.1"
 
     .line 195
     .line 196
