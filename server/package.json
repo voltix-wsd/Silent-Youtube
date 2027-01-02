@@ -1,1 +1,6 @@
-{ "name": "silent-youtube-beta", "private": true, "engines": { "node": "22.x" } }
+{
+  "name": "silent-youtube-beta",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "dependencies": { "@vercel/blob": "3.0.1" }
+}
