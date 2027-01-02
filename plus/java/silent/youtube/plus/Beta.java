@@ -110,7 +110,7 @@ final class Beta {
 
     // ---- the key ----
 
-    private static final int YES = 0, WRONG = 1, BLOCKED = 2;
+    private static final int YES = 0, WRONG = 1, BLOCKED = 2, FULL = 3;
 
     /** What the server says; an exception when it cannot be asked. "open" gets the key of the module with this number and salt. */
     private static int ask(String server, String key, int module, String salt, String[] open) throws Exception {
@@ -122,11 +122,15 @@ final class Beta {
             if (open != null) open[0] = a.optString("open");
             return YES;
         }
-        return "blocked".equals(a.optString("why")) ? BLOCKED : WRONG;
+        String why = a.optString("why");
+        return why.equals("blocked") ? BLOCKED : why.equals("full") ? FULL : WRONG;
     }
 
     private static String no(int what) {
         return what == BLOCKED ? Mix.tr("Этот ключ отключён", "This key was switched off", "Цей ключ вимкнено")
+                : what == FULL ? Mix.tr("У этого ключа кончились места: его уже включили на всех телефонах, на которые он рассчитан. Попроси новый ключ",
+                "This key has no places left: it is already in use on all the phones it was made for. Ask for a new key",
+                "У цього ключа скінчилися місця: його вже ввімкнули на всіх телефонах, на які він розрахований. Попроси новий ключ")
                 : Mix.tr("Ключ не подошёл. Ключ из заявки работает только на том телефоне, с которого её отправили. Если удалял приложение или его данные, подай заявку заново",
                 "The key does not fit. A key from an application only works on the phone it was sent from. If you removed the app or its data, apply again",
                 "Ключ не підійшов. Ключ із заявки працює лише на тому телефоні, з якого її надіслали. Якщо видаляв застосунок або його дані, подай заявку знову");

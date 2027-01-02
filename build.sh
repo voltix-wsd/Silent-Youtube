@@ -36,11 +36,15 @@ done < tools/deps.txt
 javac -nowarn -Xlint:-options -cp "$J/*" -d $W/tools tools/Stub.java tools/Refs.java
 
 echo '2/6 base'
-BASE=${1:-apk/SilentYoutube_1.1.apk}
+BASE=${1:-apk/SilentYoutube_1.1V2.apk}
 unzip -oq "$BASE" classes.dex classes2.dex classes3.dex -d $W/dex
 
-echo '3/6 plus/java -> classes4.dex'
-java -cp "$W/tools:$J/*" Stub $W/stub.jar $W/dex/classes.dex $W/dex/classes2.dex $W/dex/classes3.dex
+echo '3/6 app/smali_classes3 -> classes3.dex'
+java -cp "$J/*" com.android.tools.smali.smali.Main a -a 24 -j 1 -o $W/classes3.dex app/smali_classes3
+
+# our Java is compiled against the app as it is after that
+echo '4/6 plus/java -> classes4.dex'
+java -cp "$W/tools:$J/*" Stub $W/stub.jar $W/dex/classes.dex $W/dex/classes2.dex $W/classes3.dex
 find plus/java -name '*.java' > $W/java.txt
 javac --release 8 -nowarn -Xlint:-options -encoding UTF-8 -cp "$W/stub.jar:$ANDROID_JAR" -d $W/classes @$W/java.txt
 find $W/classes -name '*.class' > $W/classes.txt
@@ -48,9 +52,6 @@ java -cp "$BUILD_TOOLS/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 2
 java -cp "$J/*" com.android.tools.smali.baksmali.Main d -a 24 -o $W/plus $W/d8/classes.dex
 python3 tools/names.py $W/plus
 java -cp "$J/*" com.android.tools.smali.smali.Main a -a 24 -j 1 -o $W/classes4.dex $W/plus
-
-echo '4/6 app/smali_classes3 -> classes3.dex'
-java -cp "$J/*" com.android.tools.smali.smali.Main a -a 24 -j 1 -o $W/classes3.dex app/smali_classes3
 
 echo '5/6 every class, field and method that is used must exist'
 java -cp "$W/tools:$J/*" Refs $W/classes4.dex $W/classes3.dex $W/dex/classes.dex $W/dex/classes2.dex

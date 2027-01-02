@@ -54767,6 +54767,8 @@
     .line 1
     invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
+    invoke-static/range {p0 .. p0}, Lsilent/youtube/plus/Often;->sync(Landroid/content/Context;)V
+
     .line 2
     .line 3
     .line 4
@@ -54842,11 +54844,13 @@
 
     .line 38
     .line 39
-    const-wide/16 v5, 0x1
+    invoke-static {}, Lsilent/youtube/plus/Often;->minutes()J
+
+    move-result-wide v5
 
     .line 40
     .line 41
-    sget-object v7, Ljava/util/concurrent/TimeUnit;->HOURS:Ljava/util/concurrent/TimeUnit;
+    sget-object v7, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
 
     .line 42
     .line 43
@@ -54868,7 +54872,9 @@
 
     .line 52
     .line 53
-    const-wide/32 v5, 0x1b7740
+    invoke-static {}, Lsilent/youtube/plus/Often;->first()J
+
+    move-result-wide v5
 
     .line 54
     .line 55

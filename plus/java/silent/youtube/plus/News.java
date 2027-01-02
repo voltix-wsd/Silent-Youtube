@@ -26,14 +26,16 @@ import silent.youtube.Prefs;
 
 /** Versions of the app and of the beta module: the list lies on GitHub next to them. */
 final class News {
-    /** This version. */
-    static final String NOW = "1.1";
+    /** This version: the number for comparing, and what people call it. */
+    static final String NOW = "1.1.2", TITLE = "1.1V2";
     private static final String TAG = "SilentPlus", KEPT = "plus_news", SEEN = "plus_news_at", TOLD = "plus_news_told";
     static final long HOUR = 3600_000L;
     static String from = "https://raw.githubusercontent.com/voltix-wsd/Silent-Youtube/main/";
 
     static final class Version {
         String name, file, sha, date;
+        /** What people call it; version 1.1 does not know this and shows the number. */
+        String title;
         long size;
         /** What is new and what to know before going back to it, in every language. */
         JSONObject notes, warn;
@@ -147,7 +149,7 @@ final class News {
         silent.youtube.Nav nav = silent.youtube.App.getNav();
         Object top = nav.stack.isEmpty() ? null : nav.stack.get(nav.stack.size() - 1);
         if (top instanceof silent.youtube.Entry && ((silent.youtube.Entry) top).page instanceof UpdatePage) return;
-        silent.youtube.Toasts.show(Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.name,
+        silent.youtube.Toasts.show(Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.title,
                 new kotlin.Pair(Mix.tr("Обновить", "Update", "Оновити"), PlusUi.click(() -> nav.go(UpdatePage.INSTANCE))));
     }
 
@@ -191,6 +193,8 @@ final class News {
             x.notes = v.optJSONObject("notes");
             x.warn = v.optJSONObject("warn");
             if (!x.name.matches("[0-9]{1,4}(\\.[0-9]{1,4}){1,3}")) throw new Exception("name " + x.name);
+            x.title = v.optString("title");
+            if (!x.title.matches("[A-Za-z0-9 ._-]{1,20}")) x.title = x.name;
             list.add(x);
         }
         Collections.sort(list, (x, y) -> order(y.name, x.name));

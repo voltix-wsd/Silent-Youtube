@@ -2,6 +2,31 @@
   "server": "https://silent-youtube-beta.vercel.app/api/beta",
   "versions": [
     {
+      "name": "1.1.2",
+      "title": "1.1V2",
+      "file": "apk/SilentYoutube_1.1V2.apk",
+      "sha256": "594bb0dd56b2089d7fe478a8f36228380a03541b66abc7fa8fa67ad63157d26e",
+      "size": 18373526,
+      "date": "02.01.2027",
+      "notes": {
+        "ru": [
+          "Это 1.1V2, микрообновление",
+          "Можно выбрать, как часто искать новые видео подписок. В экстра режиме хоть каждые 10 секунд",
+          "Понятный текст, если у бета-ключа кончились места"
+        ],
+        "en": [
+          "This is 1.1V2, a tiny update",
+          "Choose how often to look for new videos of your subscriptions. In the extra mode even every 10 seconds",
+          "A clear message when a beta key has no places left"
+        ],
+        "uk": [
+          "Це 1.1V2, мікрооновлення",
+          "Можна вибрати, як часто шукати нові відео підписок. В екстра режимі хоч кожні 10 секунд",
+          "Зрозумілий текст, якщо в бета-ключа скінчилися місця"
+        ]
+      }
+    },
+    {
       "name": "1.1",
       "file": "apk/SilentYoutube_1.1.apk",
       "sha256": "f7a21a3757af06852f38ea3a9ec27715c8913c0bac5c4654bf5040f05d3f9c82",

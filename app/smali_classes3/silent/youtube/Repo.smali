@@ -8244,6 +8244,8 @@
     .line 156
     invoke-static {v1, v6, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    invoke-static {p1}, Lsilent/youtube/plus/Often;->bad(Ljava/lang/Throwable;)V
+
     .line 157
     .line 158
     .line 159
@@ -8315,6 +8317,8 @@
     :goto_5
     check-cast p1, Ljava/lang/Throwable;
 
+    invoke-static {p1}, Lsilent/youtube/plus/Often;->bad(Ljava/lang/Throwable;)V
+
     .line 190
     .line 191
     goto :goto_7
@@ -8325,11 +8329,15 @@
 
     .line 193
     .line 194
-    const/16 p1, 0xb4
+    invoke-static {}, Lsilent/youtube/plus/Often;->age()I
+
+    move-result p1
 
     .line 195
     .line 196
-    const/16 v1, 0x1e
+    invoke-static {}, Lsilent/youtube/plus/Often;->many()I
+
+    move-result v1
 
     .line 197
     .line 198
@@ -8351,6 +8359,8 @@
     :cond_d
     :goto_6
     check-cast p1, Ljava/lang/Throwable;
+
+    invoke-static {p1}, Lsilent/youtube/plus/Often;->bad(Ljava/lang/Throwable;)V
 
     .line 206
     .line 207

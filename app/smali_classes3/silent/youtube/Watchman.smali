@@ -27,6 +27,22 @@
 .end method
 
 
+# the check without the planner: what it is told about the work is not used here
+.method public static alone(Landroid/content/Context;)Lsilent/youtube/Watchman;
+    .locals 2
+
+    new-instance v0, Landroidx/work/WorkerParameters;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v1, Lsilent/youtube/Watchman;
+
+    invoke-direct {v1, p0, v0}, Lsilent/youtube/Watchman;-><init>(Landroid/content/Context;Landroidx/work/WorkerParameters;)V
+
+    return-object v1
+.end method
+
+
 # virtual methods
 .method public final doWork(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
     .locals 16
@@ -300,6 +316,16 @@
     .line 123
     .line 124
     invoke-virtual {v3, v1}, Lsilent/youtube/Prefs;->init(Landroid/content/Context;)V
+
+    invoke-static {v0}, Lsilent/youtube/plus/Often;->skip(Lsilent/youtube/Watchman;)Z
+
+    move-result v3
+
+    if-eqz v3, :own_0
+
+    goto/16 :goto_a
+
+    :own_0
 
     .line 125
     .line 126
@@ -999,7 +1025,7 @@
 
     .line 461
     .line 462
-    invoke-static {}, Lsilent/youtube/Mix;->getVisible()Z
+    invoke-static {}, Lsilent/youtube/plus/Often;->quiet()Z
 
     .line 463
     .line 464
@@ -1011,7 +1037,9 @@
 
     .line 467
     .line 468
-    const/4 v1, 0x5
+    invoke-static {}, Lsilent/youtube/plus/Often;->most()I
+
+    move-result v1
 
     .line 469
     invoke-static {v10, v1}, Lkotlin/collections/CollectionsKt;->take(Ljava/lang/Iterable;I)Ljava/util/List;

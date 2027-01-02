@@ -2,7 +2,7 @@
 Copies every entry of the base as it is, puts in the new classes3.dex, classes4.dex and assets and renumbers the start-up profile."""
 import copy,os,struct,sys,zipfile,zlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import manifest
-VERSION='1.1'
+VERSION='1.1V2'
 u16=lambda b,o:struct.unpack_from('<H',b,o)[0]; u32=lambda b,o:struct.unpack_from('<I',b,o)[0]
 
 class Dex:
@@ -91,7 +91,10 @@ def main(src,c3,c4,assets,out):
     same=profm(z.read(P+'m'),a,a); assert zlib.decompress(same[18:])==zlib.decompress(z.read(P+'m')[18:])
     rep={'classes3.dex':new,P:prof(z.read(P),a,b),P+'m':profm(z.read(P+'m'),a,b)}
     # the version people see: the inner number never changes, so any version installs over any other
-    rep['AndroidManifest.xml']=manifest.permit(manifest.version(z.read('AndroidManifest.xml'),VERSION),'android.permission.REQUEST_INSTALL_PACKAGES')
+    m=manifest.permit(manifest.version(z.read('AndroidManifest.xml'),VERSION),'android.permission.REQUEST_INSTALL_PACKAGES')
+    m=manifest.serve(m,'silent.youtube.plus.Often','us.shandian.giga.service.DownloadManagerService','new_videos_of_subscriptions')
+    rep['AndroidManifest.xml']=manifest.listen(m,'silent.youtube.plus.Often$Wake','androidx.work.impl.background.systemalarm.RescheduleReceiver',
+        ['android.intent.action.BOOT_COMPLETED','android.intent.action.MY_PACKAGE_REPLACED'])
     own={os.path.relpath(os.path.join(d,f),assets).replace(os.sep,'/'):os.path.join(d,f) for d,_,fs in os.walk(assets) for f in fs if f[0]!='.'}; own={'assets/'+k:v for k,v in sorted(own.items())}
     o=bytearray(); cd=bytearray(); n=0
     def put(e,name,d,crc,us):

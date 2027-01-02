@@ -57,7 +57,7 @@ public final class NewsUi {
         GapComposer c = (GapComposer) composer;
         News.seen();
         News.Version v = News.fresh();
-        Mix.Line(updates(), v != null ? Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.name : Mix.tr("Сейчас версия ", "This is version ", "Зараз версія ") + News.NOW,
+        Mix.Line(updates(), v != null ? Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.title : Mix.tr("Сейчас версия ", "This is version ", "Зараз версія ") + News.TITLE,
                 null, PlusUi.click(() -> nav.go(UpdatePage.INSTANCE)), c, 0, 4);
         boolean on = Beta.on();
         c.startReplaceGroup(on ? 0x5a190001 : 0x5a190002);
@@ -69,7 +69,7 @@ public final class NewsUi {
     public static void you(Nav nav, Composer c) {
         News.seen();
         News.Version v = News.fresh();
-        Mix.Go(kotlin.LazyKt__LazyJVMKt.getRefresh(), updates(), v != null ? v.name : null, PlusUi.click(() -> nav.go(UpdatePage.INSTANCE)), c, 0, v != null ? 0 : 4);
+        Mix.Go(kotlin.LazyKt__LazyJVMKt.getRefresh(), updates(), v != null ? v.title : null, PlusUi.click(() -> nav.go(UpdatePage.INSTANCE)), c, 0, v != null ? 0 : 4);
     }
 
     /** Right after the name of the app on the home page. */
@@ -184,9 +184,9 @@ public final class NewsUi {
             News.seen();
             Palette p = LookKt.getPal(d);
             News.Version v = News.fresh();
-            text(d, "Silent Youtube " + News.NOW, side(4f, 2f), p.text, Type.title);
+            text(d, "Silent Youtube " + News.TITLE, side(4f, 2f), p.text, Type.title);
             say(d, News.looking ? Mix.tr("Проверяю…", "Checking…", "Перевіряю…")
-                    : v != null ? Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.name
+                    : v != null ? Mix.tr("Вышла версия ", "There is a new version: ", "Вийшла версія ") + v.title
                     : News.all.isEmpty() ? Mix.tr("Список версий ещё не загружен", "The list of versions is not loaded yet", "Список версій ще не завантажено")
                     : Mix.tr("У тебя последняя версия", "You have the latest version", "У тебе остання версія"));
             bad(d, 0x5a190021, News.trouble);
@@ -196,7 +196,7 @@ public final class NewsUi {
         News.seen();
         News.Version fresh = News.fresh();
         c.startReplaceGroup(fresh != null ? 0x5a190023 : 0x5a190024);
-        if (fresh != null) Mix.Group(Mix.tr("Новая версия ", "New version ", "Нова версія ") + fresh.name, PlusUi.part(c, 0x5a190025, g -> block(g, d -> {
+        if (fresh != null) Mix.Group(Mix.tr("Новая версия ", "New version ", "Нова версія ") + fresh.title, PlusUi.part(c, 0x5a190025, g -> block(g, d -> {
             News.seen();
             News.Version v = News.fresh();
             if (v == null) return;
@@ -217,7 +217,7 @@ public final class NewsUi {
                 if (v == last || v.name.equals(News.NOW)) continue;
                 boolean mine = News.getting == v;
                 g.startMovableGroup(0x5a190033, i++);
-                Mix.Line(v.name, mine && News.running ? part(v) : mine && News.ready ? Mix.tr("Скачана, нажми, чтобы установить", "Downloaded, tap to install", "Завантажено, натисни, щоб установити")
+                Mix.Line(v.title, mine && News.running ? part(v) : mine && News.ready ? Mix.tr("Скачана, нажми, чтобы установить", "Downloaded, tap to install", "Завантажено, натисни, щоб установити")
                         : v.date.isEmpty() ? size(v.size) : size(v.size) + " · " + v.date, null, PlusUi.click(() -> {
                     if (News.getting == v && News.ready) News.install();
                     else if (!News.running) ask.setValue(v.name);
@@ -249,7 +249,7 @@ public final class NewsUi {
             News.Version v = null;
             for (News.Version x : News.all) if (x.name.equals(what)) v = x;
             News.Version one = v;
-            UiKt.Ask(Mix.tr("Поставить версию ", "Install version ", "Установити версію ") + what + "?", Mix.tr("Видео, подписки и настройки останутся.", "Your videos, subscriptions and settings stay.", "Відео, підписки й налаштування залишаться.")
+            UiKt.Ask(Mix.tr("Поставить версию ", "Install version ", "Установити версію ") + (one == null ? what : one.title) + "?", Mix.tr("Видео, подписки и настройки останутся.", "Your videos, subscriptions and settings stay.", "Відео, підписки й налаштування залишаться.")
                             + (one == null || one.warn == null ? "" : " " + android.text.TextUtils.join(" ", News.words(one.warn))),
                     Mix.tr("Скачать", "Download", "Завантажити"), PlusUi.click(() -> ask.setValue("")), PlusUi.click(() -> {
                         ask.setValue("");

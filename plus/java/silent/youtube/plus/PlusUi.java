@@ -36,12 +36,14 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.text.CharsKt;
+import org.schabi.newpipe.App;
 import silent.youtube.Ask1;
 import silent.youtube.ColorsKt;
 import silent.youtube.LookKt;
 import silent.youtube.Mix;
 import silent.youtube.Nav;
 import silent.youtube.Page$Downloads;
+import silent.youtube.Prefs;
 import silent.youtube.UiKt;
 
 /** Settings of the added features, drawn with the app's own Compose rows. */
@@ -136,6 +138,25 @@ public final class PlusUi {
             case "168": return Mix.tr("Раз в неделю", "Once a week", "Раз на тиждень");
             default: return Mix.tr("Раз в день", "Once a day", "Раз на день");
         }
+    }
+
+    // ---- notifications: under the switch for the new videos of the subscriptions ----
+
+    public static void often(Composer composer) {
+        GapComposer c = (GapComposer) composer;
+        boolean on = Boolean.TRUE.equals(Prefs.bell.state.getValue());
+        c.startReplaceGroup(on ? 0x5a1a0001 : 0x5a1a0002);
+        if (on) {
+            boolean extra = Plus.flag(Plus.BELL_EXTRA);
+            Mix.OneOf(Mix.tr("Как часто проверять", "How often to check", "Як часто перевіряти"), Often.list(extra), Plus.text(Plus.BELL_EVERY), silent.youtube.Account.getOn() ? null
+                            : Mix.tr("Без входа в аккаунт каналы проверяются по очереди", "Without an account the channels are checked in turn", "Без входу в акаунт канали перевіряються по черзі"),
+                    take(v -> Often.choose(App.app, (String) v)), c, 0, 0);
+            Mix.Flag(Mix.tr("Экстра режим", "Extra mode", "Екстра режим"), Mix.tr("Можно выбрать хоть 10 секунд. Батарея и интернет уходят намного быстрее, а в шторке висит уведомление",
+                    "Lets you choose even 10 seconds. Uses much more battery and data and keeps a notification in the shade",
+                    "Можна вибрати хоч 10 секунд. Батарея й інтернет витрачаються набагато швидше, а в шторці висить сповіщення"),
+                    extra, take(v -> Often.extra(App.app, Boolean.TRUE.equals(v))), c, 0);
+        }
+        c.end(false);
     }
 
     // ---- the page ----

@@ -30,7 +30,8 @@ import silent.youtube.Video;
 public final class Plus {
     static final String AUTO = "auto_on", WIFI = "auto_wifi", VIDEOS = "auto_videos", SHORTS = "auto_shorts", QUALITY = "auto_quality",
             EVERY = "auto_every", LONGEST = "auto_longest", BAR = "bar_colour", OLD = "bar_old",
-            STYLE = "bar_style", GLOW = "video_glow", TOUCH = "player_touch", TIMED = "timed_follow";
+            STYLE = "bar_style", GLOW = "video_glow", TOUCH = "player_touch", TIMED = "timed_follow",
+            BELL_EVERY = "bell_every", BELL_EXTRA = "bell_extra";
     static final String PEACH = "FFB4A5", APP = "app";
 
     private static final Map<String, Prefs$Pref> prefs = new HashMap<>();
@@ -46,7 +47,7 @@ public final class Plus {
         Prefs$Pref p = prefs.get(key);
         if (p == null) {
             switch (key) {
-                case OLD: case AUTO: p = Prefs.flag(key, false); break;
+                case OLD: case AUTO: case BELL_EXTRA: p = Prefs.flag(key, false); break;
                 case WIFI: case TOUCH: case TIMED: p = Prefs.flag(key, true); break;
                 case VIDEOS: p = Prefs.text(key, "3"); break;
                 case SHORTS: p = Prefs.text(key, "10"); break;
@@ -56,6 +57,7 @@ public final class Plus {
                 case BAR: p = Prefs.text(key, PEACH); break;
                 case STYLE: p = Prefs.text(key, Comet.PLAIN); break;
                 case GLOW: p = Prefs.text(key, "soft"); break;
+                case BELL_EVERY: p = Prefs.text(key, "3600"); break;
                 default: throw new IllegalArgumentException(key);
             }
             prefs.put(key, p);
@@ -138,7 +140,7 @@ public final class Plus {
     /** Called from the activity's onCreate, after the settings are read. */
     public static void attach(Activity a) {
         // every setting is created here, on the main thread, before anything can read it in the background
-        for (String k : new String[] {AUTO, WIFI, VIDEOS, SHORTS, QUALITY, EVERY, LONGEST, BAR, OLD, STYLE, GLOW, TOUCH, TIMED}) pref(k);
+        for (String k : new String[] {AUTO, WIFI, VIDEOS, SHORTS, QUALITY, EVERY, LONGEST, BAR, OLD, STYLE, GLOW, TOUCH, TIMED, BELL_EVERY, BELL_EXTRA}) pref(k);
         said();
         MoreSheet.drop();
         Calibrate.drop();
@@ -155,7 +157,7 @@ public final class Plus {
         a.getApplication().registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override public void onActivityCreated(Activity x, Bundle b) {}
             @Override public void onActivityStarted(Activity x) { if (x.getClass() == own) Glow.wake(); }
-            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Keep.look(); Keep.start(); News.look(6 * News.HOUR); Beta.wake(); } }
+            @Override public void onActivityResumed(Activity x) { if (x.getClass() == own) { Auto.wake(); Keep.look(); Keep.start(); News.look(6 * News.HOUR); Beta.wake(); Often.sync(x.getApplicationContext()); } }
             @Override public void onActivityPaused(Activity x) {}
             @Override public void onActivityStopped(Activity x) { if (x.getClass() == own) Beta.rest(); }
             @Override public void onActivitySaveInstanceState(Activity x, Bundle b) {}

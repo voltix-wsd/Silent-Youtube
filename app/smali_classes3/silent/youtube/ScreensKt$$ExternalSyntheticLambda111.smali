@@ -134,15 +134,15 @@
     move-result-object v5
 
     .line 45
-    const-string p1, "The app checks once an hour or slightly less often"
+    const-string p1, "A notification when a channel you follow puts out a video"
 
     .line 46
     .line 47
-    const-string p2, "\u0417\u0430\u0441\u0442\u043e\u0441\u0443\u043d\u043e\u043a \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u0454 \u0457\u0445 \u0440\u0430\u0437 \u043d\u0430 \u0433\u043e\u0434\u0438\u043d\u0443 \u0430\u0431\u043e \u0442\u0440\u043e\u0445\u0438 \u0440\u0456\u0434\u0448\u0435"
+    const-string p2, "\u0421\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f, \u043a\u043e\u043b\u0438 \u043d\u0430 \u043a\u0430\u043d\u0430\u043b\u0456 \u0437 \u043f\u0456\u0434\u043f\u0438\u0441\u043e\u043a \u0432\u0438\u0439\u0448\u043b\u043e \u0432\u0456\u0434\u0435\u043e"
 
     .line 48
     .line 49
-    const-string v0, "\u041f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 \u0438\u0445 \u0440\u0430\u0437 \u0432 \u0447\u0430\u0441 \u0438\u043b\u0438 \u0447\u0443\u0442\u044c \u0440\u0435\u0436\u0435"
+    const-string v0, "\u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435, \u043a\u043e\u0433\u0434\u0430 \u043d\u0430 \u043a\u0430\u043d\u0430\u043b\u0435 \u0438\u0437 \u043f\u043e\u0434\u043f\u0438\u0441\u043e\u043a \u0432\u044b\u0448\u043b\u043e \u0432\u0438\u0434\u0435\u043e"
 
     .line 50
     .line 51
@@ -245,6 +245,8 @@
 
     .line 99
     invoke-static/range {v5 .. v10}, Lsilent/youtube/Mix;->Flag(Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V
+
+    invoke-static {v9}, Lsilent/youtube/plus/PlusUi;->often(Landroidx/compose/runtime/Composer;)V
 
     .line 100
     .line 101
