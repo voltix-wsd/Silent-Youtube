@@ -1,5 +1,5 @@
 {
-  "server": "",
+  "server": "https://silent-youtube-beta.vercel.app/api/beta",
   "versions": [
     {
       "name": "1.1",
